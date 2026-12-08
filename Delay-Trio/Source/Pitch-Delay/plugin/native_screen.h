@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: GPL-3.0-or-later */
 #ifndef ESC_NATIVE_SCREEN_H
 #define ESC_NATIVE_SCREEN_H
+#include "../../shared/readout_layout.h"
 #include "opus_plugin.h"
 int native_screen_start(struct opl_self *self);
 void native_screen_init(void *scr);

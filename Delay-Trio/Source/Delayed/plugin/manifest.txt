@@ -2,9 +2,10 @@ opmod     1
 id        esc.delay
 name      Delayed
 author    ESC_CODE
-version   1.0.1
+version   1.1.5
 core      2.31
 adds      effect delayed
+uses      blue_push noshift nofn modal "ms / tempo sync"
 uses      blue_turn shift nofn modal "lfo frequency"
 uses      green_turn shift nofn modal "lfo depth"
 uses      white_turn shift nofn modal "lfo shape"

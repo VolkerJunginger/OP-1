@@ -107,7 +107,7 @@ void bb_art_draw(struct opl_self *self,const short par[4],unsigned page)
     wand(delay);
     bubbles(count,grain);
     sparkles(grain);
-    const char *counter=page==0?"1/3":page==1?"2/3":"3/3";
+    const char *counter=page==0?"1/2":"2/2";
     native_page_text_right(self,0,172,10,12,OPUS_COLOR_DIM,counter);
     capture_clean(pixels,rows);
 }

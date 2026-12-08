@@ -1,76 +1,68 @@
-# ESC Delay Trio
+# ESC Delay Trio 1.1.0
 
-Three mono delay effects by **ESC_CODE** for the **original Teenage Engineering OP-1**, ported and adapted from **Tom Erbe / SoundHack’s +bubbler, +delay and +pitchdelay**, using the **Opus framework**.
+Three mono delay effects by **ESC_CODE** for the original Teenage Engineering OP-1, adapted from Tom Erbe’s SoundHack Delay Trio.
 
-## Downloads
+**Release · 8 December 2026**
 
-[Download all three devices and the illustrated manual](Delay-Trio-Bubbler-1.5.2-Delayed-1.0.1-Pitch-Delay-1.0.1.zip) · [Illustrated manual (PDF)](Delay%20Trio%20Illustrated%20Manual.pdf)
+[Download the release ZIP](../docs/downloads/delay-trio.zip) · [Illustrated manual (PDF)](ESC-Delay-Trio-Manual-EN.pdf) · [Device page](https://volkerjunginger.github.io/OP-1/delay-trio.html) · [Changelog](CHANGELOG.md)
 
-| Device | Version | Description | Download |
-|---|---|---|---|
-| Bubbler | 1.5.2 | Granular delay with overlapping grains, variable timing, pitch and reverse playback | [bubbler.opmod](bubbler.opmod) |
-| Delayed | 1.0.1 | Delay with resonant feedback filter, Freeze and six LFO shapes | [delayed.opmod](delayed.opmod) |
-| Pitch Delay | 1.0.1 | Pitch-shifting delay with octave and loop-depth controls | [pitchdelay.opmod](pitchdelay.opmod) |
-
-Bubbler 1.5.2 restores Shift + Left/Right page navigation and was tested on the original OP-1 by the maintainer. All three devices now accelerate continuous encoder adjustments. Hardware verification of Delayed and Pitch Delay 1.0.1 is pending.
+| Device | Version | Sound and controls |
+|---|---|---|
+| Bubbler | 1.6.6 | Granular echoes, sparse fragments and dense clouds with varied grain timing, pitch and direction |
+| Delayed | 1.1.5 | Tempo-synced repeats, resonant feedback, six LFO shapes and Freeze |
+| Pitch Delay | 1.1.4 | Tempo-synced echoes with pitch and octave shifts that accumulate through feedback |
 
 ## Installation
 
-Requires the original OP-1 with firmware **246** and **Opus core 2.31 or later**.
+Requires the original OP-1 with firmware **246** and **Opus Core 2.31 or newer**.
 
-1. Enter OP-1 disk mode and copy the three `.opmod` files to `mods`, replacing any older copies.
-2. Eject the OP-1 and restart. Confirm each device is loaded in the Opus mods list.
-3. Select the device from the synth or drum effect list. For a second FX slot, use your Opus second-slot manager; no manager is bundled here.
+1. Back up your sounds. Remove older copies of the three devices from the OP-1’s `mods` folder, eject and restart.
+2. Enter disk mode again. Copy the three `.opmod` files from the ZIP into `mods`, eject and restart.
+3. Select an effect in the Synth or Drum effect list. For FX 2, use the additional instrument slot provided by your Opus setup.
 
-The effects support native first and second slots, including two instances of the same device with independent controls and audio history. They are **instrument effects**: master use passes audio through dry and displays “instrument only.” Maximum base delay time is **one second** for all three.
+The effects process mono wet audio and offer up to one second of base delay time. FX 2 availability depends on the audio buffer Opus can allocate for the selected setup. In the master slot, audio passes through dry and the display shows “instrument only.” When upgrading from a hosted-format build, select the effect afresh and save the sound again.
 
-When upgrading from the earlier hosted versions, reselect each effect and save your sound again. Older hosted-format settings are not automatically converted. No OP-1 wipe is required.
+## Bubbler 1.6.6
 
-## Bubbler 1.5.2
+![Bubbler main screen](Screenshots/Bubbler.png)
+![Bubbler Shift screen](Screenshots/Bubbler-Shift.png)
 
-![Bubbler screen preview](Screenshots/Bubbler.png)
-
-| Page | Blue | Green | White | Orange |
+| Encoder | Turn | Push to alternate | Shift + turn | Shift + push to alternate |
 |---|---|---|---|---|
-| Main | Time | Feedback | Density | Mix |
-| Shift page 2 | Time Var | Start Var | Size | Size Var |
-| Shift page 3 | Pitch | Pitch Var | Filter Freq; press to edit Reso | Reverse |
+| Blue | Time | Time Var | Size | Size Var |
+| Green | Feedback | | Pitch | Pitch Var |
+| White | Density | Start Var | Filter Freq | |
+| Orange | Reverse | Mix | Filter Reso | |
 
-Hold Shift and use the left/right arrows to change extra pages. Releasing Shift returns to Main; the last extra page is remembered. Pitch runs **−12, −7, −5, −3, Off, key, +3, +5, +7, +12**. Density uses fine low-value steps and steps no larger than 4% at high values. Pitch Var controls the chance of adding a random octave to a grain. MIDI supplies pitch in key mode. No extra Opus settings.
+Time Var spreads the positions grains read from. Start Var loosens when they enter. Use Pitch for fixed intervals or Key mode, and Pitch Var to add random octaves. Push an encoder again to return to the primary control on that layer.
 
-## Delayed 1.0.1
+## Delayed 1.1.5
 
-![Delayed screen preview](Screenshots/Delayed.png)
+![Delayed in Sync mode](Screenshots/Delayed.png)
 
-| Page | Blue | Green | White | Orange |
+| Layer | Blue | Green | White | Orange |
 |---|---|---|---|---|
-| Main | Time | Feedback | Filter Freq; press to edit Reso | Mix; press for Freeze |
+| Main | Time · push for MS / SYNC | Feedback | Filter Freq · push for Reso | Mix · push for Freeze |
 | Shift | LFO Freq | LFO Depth | LFO Shape | LFO Phase |
 
-Shapes: **Sine, Tri, Square, Up, Down, Rand**. **Smooth LFO** is the only extra Opus setting; it softens abrupt LFO transitions, including both Square edges. Feedback reaches 200%.
+Six LFO shapes move the delay read position for chorus, flanging and pitch sweeps. Smooth LFO in Opus settings softens abrupt transitions. Freeze repeats a captured loop until you release it.
 
-## Pitch Delay 1.0.1
+## Pitch Delay 1.1.4
 
-![Pitch Delay screen preview](Screenshots/Pitch-Delay.png)
+![Pitch Delay in Sync mode](Screenshots/Pitch-Delay.png)
 
 | Blue | Green | White | Orange |
 |---|---|---|---|
-| Time | Feedback | Pitchshift; press to edit Octave | Mix; press to edit Loop Depth |
+| Time · push for MS / SYNC | Feedback | Pitchshift · push for Octave | Mix · push for Loop Depth |
 
-Feedback reaches 200%.
+Two crossfading read heads shift the repeats. Loop Depth sets the pitch-shifting window as a share of Time. Increase Feedback to send the shifted signal through again.
 
-## Manual, source and verification
+### Tempo sync
 
-The supplied [illustrated PDF](Delay%20Trio%20Illustrated%20Manual.pdf) includes control pictures and explanations of the original delay algorithms. It is the user-supplied manual, included unchanged.
+Delayed and Pitch Delay start in MS. Push Blue to switch to SYNC, then turn Blue to select a straight, dotted (`d`) or triplet (`t`) division. Each sound remembers both settings. A quarter note is 500 ms at 120 BPM. **MAX** appears when the chosen division exceeds the one-second limit.
 
-[Source](Source) · [Build and verification details](Building.md) · [Credits](Credits.md) · [Checksums](SHA256SUMS)
+## Source and credits
 
-These release builds pass desktop build, manifest, import, SVG and sanitized instance-isolation/DSP checks.
+[Source](Source) · [Build and verification](Building.md) · [Credits and licences](Credits.md) · [Checksums](SHA256SUMS)
 
-## Credits
-
-**Tom Erbe / SoundHack** created the original Delay Trio algorithms. These devices are ports and adaptations of that work. [SoundHack](https://www.soundhack.com/)
-
-**LizardMan245 and Opus contributors** created the framework, OP-1 integration, SDK and plugin kit. [Opus](https://github.com/LizardMan245/opus)
-
-**ESC_CODE / Volker Junginger** created these OP-1 adaptations, controls, optimizations and interfaces. **SquareWave Studio’s OP-1 Design Kit** provided design guidance. See [full credits and licences](Credits.md).
+Original algorithms by Tom Erbe / SoundHack. OP-1 adaptations by ESC_CODE, built with the Opus framework by LizardMan245 and contributors.

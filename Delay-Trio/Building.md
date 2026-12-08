@@ -1,15 +1,11 @@
 # Build and verification
 
-Release date: 2026-11-18. Bubbler 1.5.2, Delayed 1.0.1, Pitch Delay 1.0.1.
+Delay Trio 1.1.0 contains Bubbler 1.6.6, Delayed 1.1.5 and Pitch Delay 1.1.4.
 
-This release adds encoder acceleration to continuous controls on all three devices. Bubbler also restores Shift + Left/Right page navigation. Each plugin includes its own freestanding memset implementation. Import inspection confirms that no C-library memset or memcpy is requested from Opus.
+Use the Opus plugin kit pinned in [SDK-BASELINE.json](SDK-BASELINE.json), commit `e47b95fce500c470447eae1ca31a638c67b6dea4` (Core 2.33 baseline). The modules declare Core 2.31 as their minimum. Select the Blackfin toolchain via `OP1_BFIN_TOOLCHAIN`.
 
-Use the Opus plugin kit pinned in SDK-BASELINE.json (commit e47b95fce500c470447eae1ca31a638c67b6dea4, core baseline 2.33), with a Blackfin compiler selected through OP1_BFIN_TOOLCHAIN. The native page interface requires core 2.31 or later.
+Build each `Source/DEVICE/plugin` with `python3 /path/to/plugin-kit/plugin_tool.py build Source/DEVICE/plugin --out DEVICE.opmod`. Use `show` to inspect the module and `svg` to validate its screen assets.
 
-Build each Source/DEVICE/plugin with `python3 /path/to/plugin-kit/plugin_tool.py build Source/DEVICE/plugin`. Inspect each output using `show`, and validate its screen.svg using `svg`.
+Run `python3 Source/test.py /path/to/plugin-kit` to exercise the native effect adapters and DSP with AddressSanitizer and UndefinedBehaviorSanitizer. The host checks cover instance isolation, FX 2 routing contracts, timing mode recall, input ownership and delay/filter behavior.
 
-Run `python3 Source/test.py /path/to/plugin-kit` for the desktop tests. They use clang with AddressSanitizer and UndefinedBehaviorSanitizer and model native instances and page callbacks. They cover independent same-type controls and audio/history, page changes, encoder pushes, drawing boundaries, reselection defaults, dry master and Bubbler pitch-mode packing. Delayed also passed Smooth LFO transition checks, 1.536 million samples of Smooth Off reference equivalence, and 2.56 million stress samples.
-
-Desktop tests do not emulate the complete firmware, its second-slot manager or the hardware display/audio timing. The maintainer confirmed a hardware test of Bubbler 1.5.2. Hardware verification of Delayed and Pitch Delay 1.0.1 is pending.
-
-The attached illustrated PDF is redistributed byte-for-byte. Source notices, original SoundHack terms and GPL licence are included.
+The Blackfin, SVG and host checks passed. Hardware checks for these exact binaries, including FX 2 buffer allocation and CPU load, remain open.

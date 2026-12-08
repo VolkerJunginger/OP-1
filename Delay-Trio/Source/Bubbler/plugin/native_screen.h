@@ -1,7 +1,9 @@
 /* SPDX-License-Identifier: GPL-3.0-or-later */
 #ifndef ESC_NATIVE_SCREEN_H
 #define ESC_NATIVE_SCREEN_H
+#include "../../shared/readout_layout.h"
 #include "opus_plugin.h"
+enum { BB_SHIFT_ORANGE_VALUE=27, BB_SHIFT_GREEN_VALUE, BB_SHIFT_WHITE_VALUE, BB_START_VAR_READOUT };
 int native_screen_start(struct opl_self *self);
 void native_screen_init(void *scr);
 void native_screen_prepare(int mix);

@@ -1,3 +1,3 @@
 # Screen previews
 
-Desktop renders of the current release drawing calls and SVG artwork at default settings. These are not hardware photographs or an emulation of the OP-1 renderer. Lettering uses the openly licensed Iosevka preview font and approximates native text. Dynamic colours and rasterization can differ on hardware.
+Illustrated previews combine the original device artwork with representative main, Shift and Sync readouts for this release. The values are examples. Typography and animated artwork can differ on the OP-1.

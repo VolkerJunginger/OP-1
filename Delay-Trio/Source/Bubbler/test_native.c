@@ -5,9 +5,9 @@
 #include <stdarg.h>
 #include "opus_plugin.h"
 #include "op1fw.h"
-static int (*registered_filter)(int,int);
+static int (*key_filter)(int,int);
 void opus_on_key_filter(struct opl_self *self,int (*fn)(int,int))
-{ (void)self;registered_filter=fn; }
+{(void)self;key_filter=fn;}
 static int t_list,t_shift,t_fn,t_frames,t_paths,t_text;
 static void (*t_setting)(const char *,int);
 static void *t_allocated[32];static unsigned t_count;
@@ -65,55 +65,69 @@ static void select_page(int i){
 }
 static void draw(int i){select_page(i);t_draw_active=0;registered->screen_draw(t_screen,16);t_draw_active=0;}
 static void turn(int i,int enc,int d){select_page(i);assert(registered->page_turn(&shown,enc,d));}
-static unsigned os_arrows, module_arrows;
-static int dispatch_event(int code, int pressed)
-{
- if (registered_filter && registered_filter(code, pressed)) return 1;
- /* Model the reported failure path: core/OS takes arrows before page_key. */
- if (code == 0x24 || code == 0x25) { ++os_arrows; return 1; }
- ++module_arrows;
- return registered->page_key(&shown, code, pressed);
-}
 static void push(int i,int code)
 {
  select_page(i);
- assert(dispatch_event(code,1));
- assert(dispatch_event(code,0));
+ assert(registered->page_key(&shown,code,1));
+ assert(registered->page_key(&shown,code,0));
 }
-static void test_navigation(void)
+static void test_mapping(void)
 {
  struct native_instance *a=fx[0].state,*b=fx[1].state;
- short saved[2][8];memcpy(saved,params,sizeof saved);
- select_page(0);t_shift=1;
- unsigned original_os=os_arrows;
- push(0,0x25);assert(a->ui.extra_page[0]==1 && b->ui.extra_page[0]==0);
- push(0,0x24);assert(a->ui.extra_page[0]==0);
- push(0,0x24);assert(a->ui.extra_page[0]==0);
- push(0,0x25);push(0,0x25);assert(a->ui.extra_page[0]==1);
- assert(os_arrows==original_os);
- t_shift=0;draw(0);assert(a->ui.extra_page[0]==1);
- t_shift=1;draw(0);assert(a->ui.extra_page[0]==1);
- push(1,0x24);assert(b->ui.extra_page[0]==0 && a->ui.extra_page[0]==1);
- push(1,0x25);assert(b->ui.extra_page[0]==1);
- push(0,0x24);assert(a->ui.extra_page[0]==0 && b->ui.extra_page[0]==1);
- /* Release remains paired after Shift release and a different page/instance. */
- select_page(0);assert(dispatch_event(0x25,1));t_shift=0;
- shown.module=0;assert(dispatch_event(0x25,0));
- assert(os_arrows==original_os);
- select_page(0);t_shift=1;
- /* No frame freshness requirement and no inherited state on other pages. */
- frame_number+=100;viewed_frame=0;viewed_owner=-1;
- push(0,0x24);assert(a->ui.extra_page[0]==0);
- assert(os_arrows==original_os);
- t_shift=0;push(0,0x25);assert(a->ui.extra_page[0]==0 && os_arrows==original_os+2);
- t_shift=1;t_fn=1;push(0,0x25);assert(a->ui.extra_page[0]==0);t_fn=0;
- select_page(0);shown.on=0;dispatch_event(0x25,1);dispatch_event(0x25,0);assert(a->ui.extra_page[0]==0);
- select_page(0);shown.module=0;dispatch_event(0x25,1);dispatch_event(0x25,0);assert(a->ui.extra_page[0]==0);
- select_page(0);shown.where=2;dispatch_event(0x25,1);dispatch_event(0x25,0);assert(a->ui.extra_page[0]==0);
- select_page(0);shown.inst=0;dispatch_event(0x25,1);dispatch_event(0x25,0);assert(a->ui.extra_page[0]==0);
- assert(!memcmp(saved,params,sizeof saved));
- t_shift=0;a->ui.extra_page[0]=b->ui.extra_page[0]=0;select_page(0);
- puts("Shift arrows passed through pre-core routing, page/instance guards and paired releases");
+ short original[8];memcpy(original,params[0],sizeof original);
+ struct bb_params before,after;
+ bb_decode(params[0],&before);
+ turn(0,3,1);bb_decode(params[0],&after);
+ assert(after.reverse>before.reverse && params[0][3]==original[3]);
+ push(0,0x3e);turn(0,3,1);
+ assert(params[0][3]>original[3]);
+ push(0,0x3b);turn(0,0,-1);
+ bb_decode(params[0],&after);
+ assert(after.scatter<before.scatter && params[0][0]==original[0]);
+ select_page(0);
+ assert(!registered->page_key(&shown,0x3c,1));
+ turn(0,1,1);assert(params[0][1]>original[1]);
+ push(0,0x3d);turn(0,2,1);
+ bb_decode(params[0],&after);
+ assert(after.jitter>before.jitter && after.density==before.density);
+ push(0,0x3d);turn(0,2,-1);bb_decode(params[0],&after);assert(after.density<before.density);
+ push(0,0x3d);
+ assert(a->ui.alternate==0x0d && b->ui.alternate==0);
+ draw(0);
+
+ t_shift=1;
+ turn(0,0,1);bb_decode(params[0],&after);assert(after.size>before.size);
+ turn(0,1,2);assert(pitch_mode(params[0])==8 && pitch_mode(params[1])==0);
+ push(0,0x3b);turn(0,0,1);
+ push(0,0x3c);turn(0,1,1);
+ turn(0,2,-1);turn(0,3,1);
+ bb_decode(params[0],&after);
+ assert(after.size_var>before.size_var && after.pitch_var>before.pitch_var);
+ assert(after.tone<before.tone && after.resonance>before.resonance);
+ assert(pitch_mode(params[0])==8 && a->ui.alternate==0x3d && b->ui.alternate==0);
+ draw(0);
+ select_page(0);
+ assert(!registered->page_key(&shown,0x24,1) && !registered->page_key(&shown,0x25,1));
+ assert(!registered->page_key(&shown,0x3e,1));
+ assert(registered->page_key(&shown,0x3b,1));
+ assert(registered->page_key(&shown,0x3b,1) && a->ui.alternate==0x2d);
+ t_shift=0;select_page(1);
+ assert(key_filter && key_filter(0x3b,0) && b->ui.alternate==0);
+ memcpy(params[0],original,sizeof original);
+ a->ui.alternate=0;
+ draw(0);
+}
+static void test_density_steps(void)
+{
+ for(int start=0;start<=100;++start) {
+  int up=start,down=start;
+  for(int step=1;step<=64;++step) {
+   up=esc_density_turn(up,1);
+   down=esc_density_turn(down,-1);
+   assert(esc_density_turn(start,step)==up);
+   assert(esc_density_turn(start,-step)==down);
+  }
+ }
 }
 static void process(int i,short buf[64]){registered->mono(&fx[i],buf,params[i]);}
 static void (*expire_turn)(void);
@@ -126,7 +140,8 @@ int main(void){
  struct opus_need n={0};registered->need(0,&n);
  for(int i=0;i<2;++i){fx[i].state=calloc(1,n.state);fx[i].bulk=calloc(1,n.bulk);fx[i].fast=n.fast?calloc(1,n.fast):0;assert(fx[i].state&&fx[i].bulk);memcpy(params[i],registered->defaults,sizeof params[i]);registered->init(&fx[i]);}
  registered->screen_init(t_screen);draw(0);assert(t_frames==1&&t_paths>0&&t_text>=8);
- test_navigation();draw(0);
+ test_mapping();
+ test_density_steps();
  /* Normal page turns arrive in detents, with one replaceable timer. */
  short original_time=params[0][0];
  int step=registered->limits[0][2]/8;
@@ -152,32 +167,14 @@ int main(void){
  int objects=t_constructed,sets=t_sets;draw(0);assert(t_constructed==objects&&t_sets==sets);
  short original[8];memcpy(original,params[1],sizeof original);
  turn(0,0,2);assert(params[0][0]!=params[1][0]);assert(!memcmp(original,params[1],sizeof original));
-#ifdef TEST_BUBBLER
- t_shift=1;push(0,0x25);turn(0,0,2); /* Off -> key -> +3 */
- short saved[8];memcpy(saved,params[0],sizeof saved);
- struct native_instance *a=fx[0].state,*b=fx[1].state;
- assert(a->ui.transpose==8&&b->ui.transpose==0);
- select_page(1);assert(page_ui()==&b->ui);push(1,0x25);turn(1,0,-1);assert(b->ui.transpose==7&&a->ui.transpose==8);
- t_shift=0;turn(0,2,-2);t_shift=1;draw(0);assert(a->ui.transpose==8);
- memcpy(params[0],saved,sizeof saved);t_shift=0;
- for(int mode=0;mode<10;++mode){
-  select_page(0);a->ui.transpose=mode;short q[8];memcpy(q,params[0],sizeof q);pack_ui(q);memcpy(params[0],q,sizeof q);a->ui.transpose=0;unpack_ui(q);assert(a->ui.transpose==mode);
-  short audio[64]={0};process(0,audio);assert(a->dsp.pitch_mode==mode);
+ for(unsigned mode=0;mode<10;++mode) {
+  set_pitch_mode(params[0],mode);assert(pitch_mode(params[0])==mode);
+  short audio[64]={0};process(0,audio);
+  assert(((struct native_instance *)fx[0].state)->dsp.pitch_mode==(int)mode);
  }
- assert(esc_density_turn(0,1)==1&&esc_density_turn(20,1)==22&&esc_density_turn(50,1)==53&&esc_density_turn(80,1)==84&&esc_density_turn(100,1)==100);
- memcpy(params[0],saved,sizeof saved);
-
-#endif
-#ifdef TEST_DELAY
- push(0,0x3d);turn(0,2,6);assert(((unsigned short)params[0][6]>>3 &63u)==12);assert(params[1][6]==0);
- push(0,0x3e);assert((unsigned short)params[0][6]&512u);assert(!((unsigned short)params[1][6]&512u));push(0,0x3e);
- t_shift=1;turn(0,2,1);assert((params[0][6]&7)==1);draw(0);struct opus_fx_view v={0};short plain[8];select_page(0);page_values(&shown,plain);view(plain,&v);assert(!strcmp(v.value[2],"tri"));t_shift=0;
- assert(t_setting);t_setting("smooth",1);t_setting("smooth",0);
-#endif
-#ifdef TEST_PITCH
- push(0,0x3d);turn(0,2,1);assert((params[0][4]&7)==4&&(params[1][4]&7)==3);
- push(0,0x3e);turn(0,3,5);assert(params[0][4]!=params[1][4]);
-#endif
+ set_pitch_mode(params[0],0);
+ assert(esc_density_turn(0,1)==1&&esc_density_turn(20,1)==22&&
+        esc_density_turn(50,1)==53&&esc_density_turn(80,1)==84&&esc_density_turn(100,1)==100);
  /* Audio and history are independent even when the same type runs twice. */
  short buf[64]={0},zero[64]={0};buf[0]=12000;
  process(0,buf);struct native_instance snapshot=*(struct native_instance *)fx[0].state;
@@ -189,15 +186,7 @@ int main(void){
  draw(0);draw(1);draw(0);t_fn=1;select_page(0);assert(!registered->page_key(&shown,0x3d,1));assert(!registered->page_turn(&shown,0,1));t_fn=0;
  t_list=1;registered->init(&fx[0]);t_list=0;memcpy(params[0],registered->defaults,sizeof params[0]);draw(0);
  struct native_instance *reset=fx[0].state;
-#ifdef TEST_BUBBLER
- assert(!reset->ui.transpose&&!reset->ui.extra_page[0]&&!reset->ui.res_edit[0]);
-#else
-#ifdef TEST_DELAY
- assert(!reset->ui.resonance[0]&&!reset->ui.frozen[0]&&!reset->ui.res_edit[0]);
-#else
- assert(reset->ui.saved_extras[0]==123&&!reset->ui.edit[0][0]&&!reset->ui.edit[0][1]);
-#endif
-#endif
+ assert(!reset->ui.alternate);
  struct opus_need master={1,1,1,1};registered->need(1,&master);assert(!master.state&&!master.bulk&&!master.fast);
  short left[64],right[64],copy[64];for(int j=0;j<64;++j)left[j]=right[j]=copy[j]=(short)j;
  struct opus_fx m={.stereo=1};registered->stereo(&m,left,right,params[0]);assert(!memcmp(left,copy,sizeof copy)&&!memcmp(right,copy,sizeof copy));

@@ -2,14 +2,16 @@ opmod     1
 id        esc.bubbler
 name      Bubbler
 author    ESC_CODE
-version   1.5.2
+version   1.6.6
 core      2.31
 adds      effect bubbler
-uses      blue_turn shift nofn modal "time var / pitch"
-uses      green_turn shift nofn modal "start var / pitch var"
-uses      white_turn shift nofn modal "size / filter or reso"
-uses      orange_turn shift nofn modal "size var / reverse"
-uses      left shift nofn modal "previous settings page"
-uses      right shift nofn modal "next settings page"
-uses      white_push shift nofn modal "filter or resonance edit"
+uses      blue_push noshift nofn modal "time / time var"
+uses      blue_push shift nofn modal "size / size var"
+uses      white_push noshift nofn modal "density / start var"
+uses      green_push shift nofn modal "pitch / pitch var"
+uses      orange_push noshift nofn modal "reverse / mix"
+uses      blue_turn shift nofn modal "size / size var"
+uses      green_turn shift nofn modal "pitch / pitch var"
+uses      white_turn shift nofn modal "filter freq"
+uses      orange_turn shift nofn modal "filter reso"
 place     jump 0x01a85750 bubbler_note_on expect 00e80400 as grain_note

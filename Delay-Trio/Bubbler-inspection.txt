@@ -2,22 +2,24 @@ opmod     1
 id        esc.bubbler
 name      Bubbler
 author    ESC_CODE
-version   1.5.2
+version   1.6.6
 core      2.31
 adds      effect bubbler
-uses      blue_turn shift nofn modal "time var / pitch"
-uses      green_turn shift nofn modal "start var / pitch var"
-uses      white_turn shift nofn modal "size / filter or reso"
-uses      orange_turn shift nofn modal "size var / reverse"
-uses      left shift nofn modal "previous settings page"
-uses      right shift nofn modal "next settings page"
-uses      white_push shift nofn modal "filter or resonance edit"
+uses      blue_push noshift nofn modal "time / time var"
+uses      blue_push shift nofn modal "size / size var"
+uses      white_push noshift nofn modal "density / start var"
+uses      green_push shift nofn modal "pitch / pitch var"
+uses      orange_push noshift nofn modal "reverse / mix"
+uses      blue_turn shift nofn modal "size / size var"
+uses      green_turn shift nofn modal "pitch / pitch var"
+uses      white_turn shift nofn modal "filter freq"
+uses      orange_turn shift nofn modal "filter reso"
 place     jump 0x01a85750 bubbler_note_on expect 00e80400 as grain_note
 # built by op1mod plugin
 deep      fw_draw_path fw_line_style_make fw_path_clear fw_path_close fw_path_cubic fw_path_finish fw_path_init fw_path_line_to fw_path_move_to fw_screen_draw fw_screen_fill fw_screen_line_style fw_screen_raster fw_set_text fw_shift_held fw_snprintf fw_stroke_path fw_svg_node_find fw_text_draw fw_text_new fw_yaffs_close fw_yaffs_mkdir fw_yaffs_open fw_yaffs_read fw_yaffs_stat fw_yaffs_write
-ram       image 134904 zero 712
+ram       image 134944 zero 648
 imports   35
 cpu       unmeasured
 checked: none (no checked line: not recorded as tested)
-image 134904 bytes, zero fill 712, entry +0x50d8, 448 relocations, imports: fw_draw_path, fw_line_style_make, fw_path_clear, fw_path_close, fw_path_cubic, fw_path_finish, fw_path_init, fw_path_line_to, fw_path_move_to, fw_screen_draw, fw_screen_fill, fw_screen_line_style, fw_screen_raster, fw_set_text, fw_shift_held, fw_snprintf, fw_stroke_path, fw_svg_node_find, fw_text_draw, fw_text_new, fw_yaffs_close, fw_yaffs_mkdir, fw_yaffs_open, fw_yaffs_read, fw_yaffs_stat, fw_yaffs_write, opus_alloc, opus_effect_register, opus_fast, opus_flash_headroom, opus_fn_held, opus_fx_list_shown, opus_key_timer, opus_on_key_filter, opus_page_now
-place grain_note: jump 0x01a85750 -> image+0x4020, expects 00e80400
+image 134944 bytes, zero fill 648, entry +0x5050, 383 relocations, imports: fw_draw_path, fw_line_style_make, fw_path_clear, fw_path_close, fw_path_cubic, fw_path_finish, fw_path_init, fw_path_line_to, fw_path_move_to, fw_screen_draw, fw_screen_fill, fw_screen_line_style, fw_screen_raster, fw_set_text, fw_shift_held, fw_snprintf, fw_stroke_path, fw_svg_node_find, fw_text_draw, fw_text_new, fw_yaffs_close, fw_yaffs_mkdir, fw_yaffs_open, fw_yaffs_read, fw_yaffs_stat, fw_yaffs_write, opus_alloc, opus_effect_register, opus_fast, opus_flash_headroom, opus_fn_held, opus_fx_list_shown, opus_key_timer, opus_on_key_filter, opus_page_now
+place grain_note: jump 0x01a85750 -> image+0x40b8, expects 00e80400

@@ -5,6 +5,9 @@
 #include <stdarg.h>
 #include "opus_plugin.h"
 #include "op1fw.h"
+static int (*key_filter)(int,int);
+void opus_on_key_filter(struct opl_self *self,int (*fn)(int,int))
+{(void)self;key_filter=fn;}
 static int t_list,t_shift,t_fn,t_frames,t_paths,t_text;
 static void (*t_setting)(const char *,int);
 static void *t_allocated[32];static unsigned t_count;
@@ -54,11 +57,13 @@ static const struct opus_effect *registered;
 static struct opus_page shown;
 int opus_page_now(struct opus_page *p){*p=shown;return shown.module!=0;}
 int opus_effect_register(struct opl_self *s,const struct opus_effect *e){(void)s;registered=e;return 8;}
+static unsigned tempo_mbpm=120000;
+void opus_tempo(struct opus_tempo *t){assert(t->size==sizeof *t);t->mbpm=tempo_mbpm;}
 #include "device.c"
 static struct opus_fx fx[2];
 static short params[2][8];
 static void select_page(int i){
- shown=(struct opus_page){.kind=OPUS_PAGE_EFFECT,.where=0,.slot=0,.on=1,.n=8,.key=-1,.par=params[i],.inst=&fx[i],.module=registered};
+ shown=(struct opus_page){.kind=OPUS_PAGE_EFFECT,.where=i?OPUS_FX_DRUM:OPUS_FX_SYNTH,.slot=0,.on=1,.n=8,.key=-1,.par=params[i],.inst=&fx[i],.module=registered};
  for(int j=0;j<8;++j)shown.live[j]=params[i][j];
 }
 static void draw(int i){select_page(i);t_draw_active=0;registered->screen_draw(t_screen,16);t_draw_active=0;}
@@ -67,6 +72,53 @@ static void push(int i,int code){select_page(i);assert(registered->page_key(&sho
 static void process(int i,short buf[64]){registered->mono(&fx[i],buf,params[i]);}
 void opus_key_timer(struct opl_self *self, unsigned ms, void (*fn)(void))
 { (void)self; assert(ms == 120); fn(); }
+static void test_timing_and_second_slot(unsigned bulk_bytes)
+{
+ assert(bulk_bytes<128u*1024u);
+ short saved[2][8];memcpy(saved,params,sizeof saved);
+ short ms=params[1][0];
+ push(1,0x3b);
+ assert(!(params[0][TIME_MODE_PARAM]&DELAY_SYNC_ON));
+ select_page(1);
+ assert(registered->page_key(&shown,0x3b,1));
+ select_page(0);
+ assert(key_filter && key_filter(0x3b,0));
+ push(1,0x3b);
+ unsigned timing=(unsigned short)params[1][TIME_MODE_PARAM];
+ assert(timing&DELAY_SYNC_ON);
+ assert(!strcmp(delay_divisions[delay_division(timing)],"1/4"));
+ assert(delay_effective_time(timing,0)==22050);
+ turn(1,0,-9);
+ timing=(unsigned short)params[1][TIME_MODE_PARAM];
+ assert(!strcmp(delay_divisions[delay_division(timing)],"1/32"));
+ assert(delay_effective_time(timing,0)==2756 && params[1][0]==ms);
+ draw(1);
+ tempo_mbpm=60000;assert(delay_effective_time(timing,0)==5513);
+ tempo_mbpm=0;assert(delay_effective_time(timing,0)==2756);
+ tempo_mbpm=120000;
+ push(1,0x3b);
+ assert(!(params[1][TIME_MODE_PARAM]&DELAY_SYNC_ON) && params[1][0]==ms);
+ push(1,0x3b);assert((unsigned short)params[1][TIME_MODE_PARAM]==timing);
+ assert(delay_effective_time((unsigned short)delay_step_division(timing,64),0)==44100);
+
+ /* First slot passes a dry impulse; the second instance contributes the echo. */
+ params[0][3]=0;params[1][3]=32767;
+ params[1][1]=0;
+ params[1][2]=32767;params[1][5]=0;
+ registered->init(&fx[0]);registered->init(&fx[1]);
+ int echo=-1;
+ for(int block=0;block<65;++block) {
+  short buf[64]={0};
+  if(!block)buf[0]=12000;
+  process(0,buf);
+  if(!block)assert(buf[0]==12000);else assert(!buf[0]);
+  process(1,buf);
+  for(int i=0;i<64;++i)if(buf[i] && echo<0)echo=block*64+i;
+ }
+ assert(echo==2756);
+ memcpy(params,saved,sizeof saved);
+ registered->init(&fx[0]);registered->init(&fx[1]);
+}
 int main(void){
  struct opl_self self={sizeof self,"esc.test","/yaffs2/mod/esc.test",0};
  assert(opl_init(&self)==0&&registered&&registered->page_key&&registered->page_turn&&registered->screen_draw);
@@ -76,25 +128,30 @@ int main(void){
  int objects=t_constructed,sets=t_sets;draw(0);assert(t_constructed==objects&&t_sets==sets);
  short original[8];memcpy(original,params[1],sizeof original);
  turn(0,0,2);assert(params[0][0]!=params[1][0]);assert(!memcmp(original,params[1],sizeof original));
-#ifdef TEST_BUBBLER
- t_shift=1;push(0,0x25);turn(0,0,2); /* Off -> key -> +3 */
- short saved[8];memcpy(saved,params[0],sizeof saved);
- struct native_instance *a=fx[0].state,*b=fx[1].state;
- assert(a->ui.transpose==8&&b->ui.transpose==0);
- select_page(1);assert(page_ui()==&b->ui);push(1,0x25);turn(1,0,-1);assert(b->ui.transpose==7&&a->ui.transpose==8);
- t_shift=0;turn(0,2,-2);t_shift=1;draw(0);assert(a->ui.transpose==8);
- memcpy(params[0],saved,sizeof saved);t_shift=0;
-#endif
-#ifdef TEST_DELAY
  push(0,0x3d);turn(0,2,6);assert(((unsigned short)params[0][6]>>3 &63u)==48);assert(params[1][6]==0);
  push(0,0x3e);assert((unsigned short)params[0][6]&512u);assert(!((unsigned short)params[1][6]&512u));push(0,0x3e);
- t_shift=1;turn(0,2,1);assert((params[0][6]&7)==1);draw(0);struct opus_fx_view v={0};short plain[8];select_page(0);page_values(&shown,plain);view(plain,&v);assert(!strcmp(v.value[2],"tri"));t_shift=0;
+ t_shift=1;turn(0,2,1);assert((params[0][6]&7)==1);draw(0);struct opus_fx_view v={0};short plain[8];select_page(0);memcpy(plain,params[0],sizeof plain);view(plain,&v);assert(!strcmp(v.value[2],"tri"));t_shift=0;
  assert(t_setting);t_setting("smooth",1);t_setting("smooth",0);
-#endif
-#ifdef TEST_PITCH
- push(0,0x3d);turn(0,2,1);assert((params[0][4]&7)==4&&(params[1][4]&7)==3);
- push(0,0x3e);turn(0,3,5);assert(params[0][4]!=params[1][4]);
-#endif
+ push(0,0x3b);turn(0,0,-1);
+ unsigned timing=(unsigned short)params[0][6]&DELAY_SYNC_MASK;
+ t_shift=1;turn(0,2,1);t_shift=0;
+ assert((params[0][6]&7)==2 && ((unsigned short)params[0][6]&DELAY_SYNC_MASK)==timing);
+ push(0,0x3e);assert(((unsigned short)params[0][6]&DELAY_SYNC_MASK)==timing);push(0,0x3e);
+ push(0,0x3b);
+ /* A held push is consumed once and its release still pairs after a page switch. */
+ select_page(0);
+ struct opus_page first_page=shown;
+ select_page(1);
+ assert(registered->page_key(&first_page,0x3d,1));
+ unsigned selected=((struct native_instance *)fx[0].state)->ui.res_edit;
+ assert(registered->page_key(&first_page,0x3d,1));
+ assert(((struct native_instance *)fx[0].state)->ui.res_edit==selected);
+ assert(!((struct native_instance *)fx[1].state)->ui.res_edit);
+ assert(key_filter(0x3d,0));
+ first_page.on=0;
+ assert(!registered->page_key(&first_page,0x3e,1));
+ assert(!registered->page_turn(&first_page,0,1));
+ test_timing_and_second_slot(n.bulk);
  /* Audio and history are independent even when the same type runs twice. */
  short buf[64]={0},zero[64]={0};buf[0]=12000;
  process(0,buf);struct native_instance snapshot=*(struct native_instance *)fx[0].state;
@@ -106,15 +163,7 @@ int main(void){
  draw(0);draw(1);draw(0);t_fn=1;select_page(0);assert(!registered->page_key(&shown,0x3d,1));assert(!registered->page_turn(&shown,0,1));t_fn=0;
  t_list=1;registered->init(&fx[0]);t_list=0;memcpy(params[0],registered->defaults,sizeof params[0]);draw(0);
  struct native_instance *reset=fx[0].state;
-#ifdef TEST_BUBBLER
- assert(!reset->ui.transpose&&!reset->ui.extra_page[0]&&!reset->ui.res_edit[0]);
-#else
-#ifdef TEST_DELAY
- assert(!reset->ui.resonance[0]&&!reset->ui.frozen[0]&&!reset->ui.res_edit[0]);
-#else
- assert(reset->ui.saved_extras[0]==123&&!reset->ui.edit[0][0]&&!reset->ui.edit[0][1]);
-#endif
-#endif
+ assert(!reset->ui.res_edit);
  struct opus_need master={1,1,1,1};registered->need(1,&master);assert(!master.state&&!master.bulk&&!master.fast);
  short left[64],right[64],copy[64];for(int j=0;j<64;++j)left[j]=right[j]=copy[j]=(short)j;
  struct opus_fx m={.stereo=1};registered->stereo(&m,left,right,params[0]);assert(!memcmp(left,copy,sizeof copy)&&!memcmp(right,copy,sizeof copy));

@@ -10,14 +10,13 @@ static unsigned path_mem[13];
 static void *boy_colour[ESC_BOY_SHAPES];
 struct text_slot { unsigned mem[41]; unsigned char rgba[4]; char shown[48]; int active; };
 static struct text_slot *texts;
-/* Four small readouts and eight main label/value objects. Public slot ids
- * stay unchanged, but unused holes no longer reserve native text storage. */
-#define TEXT_COUNT 12
+/* Counter, status, four main pairs, four alternate readouts and three Shift values. */
+#define TEXT_COUNT 17
 static int text_index(int slot)
 {
- if(slot>=0 && slot<=2)return slot;
- if(slot==7)return 3;
- if(slot>=16 && slot<=23)return slot-12;
+ if(slot==0)return 0;
+ if(slot==7)return 1;
+ if(slot>=16 && slot<=BB_START_VAR_READOUT)return slot-14;
  return -1;
 }
 static const unsigned char palette[7][4]={
@@ -63,12 +62,17 @@ void native_screen_init(void *scr)
  }
  if(texts[0].active)return;
  create_text(0,172,10,12,OPUS_COLOR_DIM,2);
- create_text(1,311,48,10,OPUS_COLOR_E3,2);
- create_text(2,311,29,16,OPUS_COLOR_TEXT,2);
  create_text(7,249,85,12,OPUS_COLOR_TEXT,2);
- for(int i=0;i<4;++i){int y=(i&1)?98:9;
+ create_text(24,9,TRIO_UPPER_LABEL_Y+TRIO_ALTERNATE_OFFSET,8,OPUS_COLOR_E1,0);
+ create_text(25,9,TRIO_LOWER_LABEL_Y+TRIO_ALTERNATE_OFFSET,8,OPUS_COLOR_E2,0);
+ create_text(26,311,TRIO_LOWER_LABEL_Y+TRIO_ALTERNATE_OFFSET,8,OPUS_COLOR_E4,2);
+ create_text(BB_SHIFT_ORANGE_VALUE,311,TRIO_LOWER_LABEL_Y+TRIO_VALUE_OFFSET,24,OPUS_COLOR_TEXT,2);
+ create_text(BB_SHIFT_GREEN_VALUE,9,TRIO_LOWER_LABEL_Y+TRIO_VALUE_OFFSET,16,OPUS_COLOR_TEXT,0);
+ create_text(BB_SHIFT_WHITE_VALUE,311,TRIO_UPPER_LABEL_Y+TRIO_VALUE_OFFSET,24,OPUS_COLOR_TEXT,2);
+ create_text(BB_START_VAR_READOUT,311,TRIO_UPPER_LABEL_Y+TRIO_ALTERNATE_OFFSET,8,OPUS_COLOR_E3,2);
+ for(int i=0;i<4;++i){int y=(i&1)?TRIO_LOWER_LABEL_Y:TRIO_UPPER_LABEL_Y;
   create_text(16+i*2,i<2?9:311,y,10,OPUS_COLOR_E(i),i<2?0:2);
-  create_text(17+i*2,i<2?9:311,y+20,24,OPUS_COLOR_TEXT,i<2?0:2);
+  create_text(17+i*2,i<2?9:311,y+TRIO_VALUE_OFFSET,i==1?24:16,OPUS_COLOR_TEXT,i<2?0:2);
  }
 }
 void native_screen_prepare(int mix)

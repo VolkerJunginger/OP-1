@@ -24,16 +24,17 @@ static void controls(void)
 }
 static void legacy(void)
 {
- struct dl_state s;unsigned char ref[1024];short *a=calloc(DL_SAMPLES,2),*b=calloc(DL_SAMPLES,2);assert(a&&b);
+ struct dl_state s;unsigned char ref[1024];short *a=calloc(DL_SAMPLES,2),*b=calloc(88208u,2);assert(a&&b);
  dl_set_smooth(0);dl_init(&s);memset(ref,0,sizeof ref);ref_init(ref);
  short par[8]={21760,8192,32767,16384,14208,0,0,16384};
  for(int k=0;k<24000;++k){
-  if(k%97==0){for(int j=0;j<8;++j)par[j]=(short)(rnd()&32767);par[6]=(short)(rnd()%6);}
+  if(k%97==0){for(int j=0;j<8;++j)par[j]=(short)(rnd()&32767);par[6]=(short)(rnd()%6);
+   while(dl_time(par[0])*2+4>=(int)DL_SAMPLES)par[0]-=128;}
   short l[64],r[64],rl[64],rr[64];for(int i=0;i<64;++i){l[i]=rl[i]=(short)rnd();r[i]=rr[i]=(short)rnd();}
   int res=(int)(rnd()%64),freeze=k%197<3;
   dl_render(&s,a,l,k&1?r:0,64,par,res,freeze);ref_render(ref,b,rl,k&1?rr:0,64,par,res,freeze);
   assert(!memcmp(l,rl,sizeof l));if(k&1)assert(!memcmp(r,rr,sizeof r));
  }
- free(a);free(b);puts("Smooth Off: 1.536M samples bit-identical to Delayed 0.3.4");
+ free(a);free(b);puts("Smooth Off: 1.536M samples bit-identical to Delayed 0.3.4 within the shared tap range");
 }
 int main(void){controls();legacy();return 0;}

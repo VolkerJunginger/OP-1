@@ -11,12 +11,13 @@ static void *art_colour[ESC_ART_SHAPES];
 static void *art_group,*art_document;
 struct text_slot { unsigned mem[41]; unsigned char rgba[4]; char shown[48]; int active; };
 static struct text_slot *texts;
-#define TEXT_COUNT 11
+#define TEXT_COUNT 16
 static int text_index(int slot)
 {
  if(slot>=1 && slot<=5)return slot-1;
  if(slot==7)return 5;
  if(slot>=16 && slot<=20)return slot-10;
+ if(slot>=24 && slot<=28)return slot-13;
  return -1;
 }
 static const unsigned char palette[7][4]={
@@ -63,15 +64,20 @@ void native_screen_init(void *scr)
    art_colour[i]=ESC_ART_FILL[i]?fw_screen_fill(scr,id):fw_screen_line_style(scr,id);
  }
  if(texts[0].active)return;
- create_text(1,311,136,8,OPUS_COLOR_E4,2);
- create_text(2,311,118,16,OPUS_COLOR_TEXT,2);
- create_text(3,311,29,16,OPUS_COLOR_TEXT,2);
- create_text(4,311,48,10,OPUS_COLOR_E3,2);
+ create_text(1,311,TRIO_LOWER_LABEL_Y+TRIO_ALTERNATE_OFFSET,8,OPUS_COLOR_E4,2);
+ create_text(2,311,TRIO_LOWER_LABEL_Y+TRIO_VALUE_OFFSET,16,OPUS_COLOR_TEXT,2);
+ create_text(3,311,TRIO_UPPER_LABEL_Y+TRIO_VALUE_OFFSET,16,OPUS_COLOR_TEXT,2);
+ create_text(4,311,TRIO_UPPER_LABEL_Y+TRIO_ALTERNATE_OFFSET,10,OPUS_COLOR_E3,2);
  create_text(5,311,98,10,OPUS_COLOR_E4,2);
  create_text(7,249,85,12,OPUS_COLOR_TEXT,2);
- for(int i=0;i<4;++i){int y=(i&1)?98:9;
+ create_text(24,9,TRIO_UPPER_LABEL_Y+TRIO_ALTERNATE_OFFSET,10,OPUS_COLOR_E1,0);
+ create_text(25,9,TRIO_UPPER_LABEL_Y+TRIO_ALTERNATE_OFFSET,10,OPUS_COLOR_DIM,0);
+ create_text(26,33,TRIO_UPPER_LABEL_Y+TRIO_ALTERNATE_OFFSET,10,OPUS_COLOR_E1,0);
+ create_text(27,33,TRIO_UPPER_LABEL_Y+TRIO_ALTERNATE_OFFSET,10,OPUS_COLOR_DIM,0);
+ create_text(28,69,TRIO_UPPER_LABEL_Y+TRIO_ALTERNATE_OFFSET,10,OPUS_COLOR_DIM,0);
+ for(int i=0;i<4;++i){int y=(i&1)?TRIO_LOWER_LABEL_Y:TRIO_UPPER_LABEL_Y;
   create_text(16+i*2,i<2?9:311,y,10,OPUS_COLOR_E(i),i<2?0:2);
-  create_text(17+i*2,i<2?9:311,y+20,24,OPUS_COLOR_TEXT,i<2?0:2);
+  create_text(17+i*2,i<2?9:311,y+TRIO_VALUE_OFFSET,i==0?16:24,OPUS_COLOR_TEXT,i<2?0:2);
  }
 }
 void native_art_draw(int mix,int frozen)

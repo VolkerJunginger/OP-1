@@ -26,17 +26,17 @@ With SYNC 2.5, FLUKE can follow Link Start/Stop and send its six drum lanes to A
 
 [Device page](https://volkerjunginger.github.io/OP-1/fluke.html) · [Download all four](docs/downloads/op1-devices.zip) · [English manual](docs/manuals/FLUKE-2.5-Manual-EN.pdf) · [HITS Sample Converter](https://volkerjunginger.github.io/OP-1/HITS-Sample-Converter.html) · [Changelog](Fluke/CHANGELOG.md) · [Installation](Fluke/README.md)
 
-## ESC Delay Trio
+## ESC Delay Trio 1.1.0
 
 Three SoundHack delay ports by **ESC_CODE**, based on **Tom Erbe’s +bubbler, +delay and +pitchdelay**, built with the **Opus framework**.
 
 | Device | Version | What it does |
 |---|---|---|
-| [Bubbler](Delay-Trio#bubbler-152) | 1.5.2 | Granular delay with density, timing variation, pitch and reverse grains |
-| [Delayed](Delay-Trio#delayed-101) | 1.0.1 | Modulated delay with resonant filter, Freeze and Smooth LFO |
-| [Pitch Delay](Delay-Trio#pitch-delay-101) | 1.0.1 | Pitch-shifting delay with octave and loop-depth controls |
+| [Bubbler](Delay-Trio#bubbler-166) | 1.6.6 | Granular delay with density, timing variation, pitch and reverse grains |
+| [Delayed](Delay-Trio#delayed-115) | 1.1.5 | Tempo-sync delay with resonant filter, Freeze and Smooth LFO |
+| [Pitch Delay](Delay-Trio#pitch-delay-114) | 1.1.4 | Tempo-sync pitch-shifting delay with octave and loop-depth controls |
 
-[**Download all three devices + illustrated manual**](Delay-Trio/Delay-Trio-Bubbler-1.5.2-Delayed-1.0.1-Pitch-Delay-1.0.1.zip) · [**Manual PDF**](Delay-Trio/Delay%20Trio%20Illustrated%20Manual.pdf) · [**Installation, controls and source**](Delay-Trio)
+[Device page](https://volkerjunginger.github.io/OP-1/delay-trio.html) · [Release ZIP](docs/downloads/delay-trio.zip) · [Manual PDF](Delay-Trio/ESC-Delay-Trio-Manual-EN.pdf) · [Changelog](Delay-Trio/CHANGELOG.md) · [Installation, controls and source](Delay-Trio)
 
 ![Bubbler](Delay-Trio/Screenshots/Bubbler.png)
 ![Delayed](Delay-Trio/Screenshots/Delayed.png)

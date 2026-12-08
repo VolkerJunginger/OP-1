@@ -2,9 +2,10 @@ opmod     1
 id        esc.pitchdelay
 name      Pitch Delay
 author    ESC_CODE
-version   1.0.1
+version   1.1.4
 core      2.31
 adds      effect pitchdelay
+uses      blue_push noshift nofn modal "ms / tempo sync"
 uses      white_push noshift nofn modal "pitch / octave edit"
 uses      orange_push noshift nofn modal "mix / loop depth edit"
 uses      white_turn nofn modal "pitch or octave"
