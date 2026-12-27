@@ -1,0 +1,35 @@
+{
+  "release": "1.0.1",
+  "date": "2026-12-27",
+  "source_commit": "fc626d19bb377608403f060530f837bda534382f",
+  "build_commit": "4e6af702fa81e8d0bde8b622722b3a16de19dba0",
+  "devices": {
+    "esc.tangle": {
+      "version": "1.0.1",
+      "sha256": "801d3522e3068b13b6bfb0bad3018077e3c27bfe03488e043e22d3e95198ed81"
+    },
+    "esc.trace": {
+      "version": "1.0.9",
+      "sha256": "8f35bd4e2b3ed210dbcdc35e2906296408eb694c651e4e6fc03bd81b73cd52d7"
+    },
+    "esc.tilt": {
+      "version": "1.0.2",
+      "sha256": "9b55eae3380b10a6c61eddaa1a7fa6ba2753a5732691edf98acfbd32620c7e20"
+    },
+    "esc.twist": {
+      "version": "1.0.2",
+      "sha256": "b90385101305910716ce98934bbbe1a1f3b9136432234ff00a25607038ae1f46"
+    }
+  },
+  "checks": {
+    "binary_reproducibility": 0,
+    "build-1": 0,
+    "build-2": 0,
+    "local_preflight": 0,
+    "registry": 0,
+    "toolchain": 0
+  },
+  "standalone_source_rebuild": "four modules byte-identical",
+  "hardware": "Owner confirmed desired results for all four devices, 2026-12-27; no individual scenario or CPU numbers reported",
+  "cpu": "not measured"
+}

@@ -10,13 +10,11 @@ SYNC adds six individual drum sends for Ableton Live, including FLUKE lane mappi
 
 [Device page](https://volkerjunginger.github.io/OP-1/sync.html) · [Download both devices + manual](SYNC/SYNC-2.5.3-FXRACK-1.5.zip) · [Manual PDF](SYNC/SYNC-2.5-FXRACK-1.5-Manual-EN.pdf) · [Changelog](SYNC/CHANGELOG.md) · [Installation, source and credits](SYNC)
 
-## one to many
+## one to many 1.0.1
 
-TRACE 1.0.6 follows audio envelopes and can use the built-in microphone while SYNC routes Link Audio to Tape/Sampler. TILT 1.0.1 and TWIST 1.0.1 generate related modulation signals. TANGLE 1.0.0 is a four-oscillator polyphonic synth.
+TRACE 1.0.9 follows audio envelopes and can use the built-in microphone while SYNC routes Link Audio to Tape/Sampler. TILT 1.0.2 and TWIST 1.0.2 generate related modulation signals. TANGLE 1.0.1 is a four-oscillator polyphonic synth. This release optimizes processing and corrects TRACE's Shift overlay and routing status.
 
-Internal modulation depth now scales to the travel available in each direction. TRACE delay uses only the available upward travel.
-
-[Device page](https://volkerjunginger.github.io/OP-1/one-to-many.html) · [Download all four devices + manual](One-To-Many/One-To-Many-1.0.zip) · [Manual PDF](One-To-Many/One-To-Many-1.0-Manual-EN.pdf) · [Installation and credits](One-To-Many)
+[Device page](https://volkerjunginger.github.io/OP-1/one-to-many.html) · [Download all four devices + manual](One-To-Many/One-To-Many-1.0.1.zip) · [Manual PDF](One-To-Many/One-To-Many-1.0-Manual-EN.pdf) · [Changelog](One-To-Many/CHANGELOG.md) · [Installation and credits](One-To-Many)
 
 ## FLUKE, HITS, FLUX and GRIP
 
