@@ -1,3 +1,11 @@
+# SYNC 2.6 — 2026-12-28
+
+- Improved drum-provider integration, compatible DRUMRACK/HITS/HITSMD lane mapping and Link Audio channel handling.
+- Dynamic TX pool and RX-only operation without allocating a send stream; removed TX diagnostics from the user interface.
+- Updated SYNC / FX RACK English manual. FX RACK remains 1.5.
+
+---
+
 # SYNC and FX RACK changelog
 
 ## SYNC 2.5.3 — 2026-12-19

@@ -1,3 +1,11 @@
+# HITSMD 1.1 — 2026-12-28
+
+- DRUMRACK hosting, common pad selection and visibility rules, FLUKE/FLUX integration.
+- Modern UI, Shift machine/pad bank and applicable push controls only.
+- Updated English manual.
+
+---
+
 # Changelog
 
 ## 1.0.0 — 2026-12-24

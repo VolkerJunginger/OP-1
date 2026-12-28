@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-28",
+  "modules": [
+    {
+      "id": "esc.hitsmd",
+      "version": "1.1",
+      "path": "outputs/current-builds/2026-12-28/hitsmd.opmod",
+      "sha256": "0018f7705b290407d0955727577da0c7e555548dec70cb7495b6040abf8a6ca3",
+      "source_evidence": "outputs/devkit-cache/suite-versions-67c24360/BUILD-MANIFEST.json",
+      "hardware_status": "Owner confirmed exact current build and DRUMRACK integration on OP-1, 2026-12-28.",
+      "source_commit": "67c24360e13508688854cfa03c79a60e944458d1",
+      "previous_current_fallback": "outputs/devkit-cache/suite-versions-previous-67c24360/hitsmd.opmod",
+      "dated_copy": "outputs/current-builds/2026-12-28/hitsmd.opmod"
+    }
+  ],
+  "scope": "Local build evidence from current build index. Owner confirmed HITS 2.0.0 and HITSMD 1.1 including DRUMRACK integration on OP-1; no new CPU measurement claimed."
+}

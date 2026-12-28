@@ -77,7 +77,7 @@ footer { margin-top: 18px; color: var(--muted); font-size: 14px; }
 </div>
 <p id="status" role="status" aria-live="polite"></p>
 <ol id="slots" aria-label="HITS sample slots"></ol>
-<footer>Copy the WAV files to <code>mods/HITS</code> and restart your OP-1. Keep the same slot number and name when replacing a sample in a saved kit.</footer>
+<footer>Copy the WAV files to <code>mods/samples</code> and restart your OP-1. HITS filenames start with HITS_01_ through HITS_06_. Keep one file per slot; remove the previous file if you rename it.</footer>
 </main>
 <script>
 "use strict";
@@ -115,12 +115,12 @@ function uniqueName(value, index) {
 
 function sourceName(filename) {
   const base = filename.replace(/\.[^.]+$/, "");
-  const prefix = /^0([1-6])_/.exec(base);
-  return { name: prefix ? base.slice(3) : base, preferred: prefix ? Number(prefix[1]) - 1 : null };
+  const prefix = /^(?:HITS_)?0([1-6])_/i.exec(base);
+  return { name: prefix ? base.slice(prefix[0].length) : base, preferred: prefix ? Number(prefix[1]) - 1 : null };
 }
 
 function outputName(index) {
-  return `${String(index + 1).padStart(2, "0")}_${slots[index].name}.wav`;
+  return `HITS_${String(index + 1).padStart(2, "0")}_${slots[index].name}.wav`;
 }
 
 function tag(view, offset, text) {

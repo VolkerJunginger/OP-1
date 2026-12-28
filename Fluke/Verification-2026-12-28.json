@@ -1,0 +1,50 @@
+{
+  "date": "2026-12-28",
+  "modules": [
+    {
+      "id": "esc.fluke",
+      "version": "2.7.1",
+      "path": "outputs/current-builds/2026-12-28/fluke.opmod",
+      "sha256": "3d1d3ffb3ebd8cc56cbfcb0722a641b4d6590849996b4932d0cc885883573c49",
+      "source_evidence": "outputs/devkit-cache/rack-cut-1228-5c157b47/BUILD-MANIFEST.json",
+      "source_commit": "5c157b47eb594d8b191d7567d925b348dc57e9af",
+      "hardware_status": "Cut + selected key removes rack engine and FLUKE lane. Host tests passed. OP-1 test pending.",
+      "previous_current_fallback": "outputs/devkit-cache/suite-versions-67c24360/run-1/esc.fluke/fluke.opmod",
+      "dated_copy": "outputs/current-builds/2026-12-28/fluke.opmod"
+    },
+    {
+      "id": "esc.hits",
+      "version": "2.0.0",
+      "path": "outputs/current-builds/2026-12-28/hits.opmod",
+      "sha256": "5624ddf528b61897376afda5f498370bf81610706f09acac2b1dbd4e02d71ba0",
+      "source_evidence": "outputs/devkit-cache/suite-versions-67c24360/BUILD-MANIFEST.json",
+      "hardware_status": "Owner confirmed exact current build and DRUMRACK integration on OP-1, 2026-12-28.",
+      "source_commit": "67c24360e13508688854cfa03c79a60e944458d1",
+      "previous_current_fallback": "outputs/devkit-cache/suite-versions-previous-67c24360/hits.opmod",
+      "dated_copy": "outputs/current-builds/2026-12-28/hits.opmod"
+    },
+    {
+      "id": "esc.flux",
+      "version": "1.5",
+      "path": "outputs/current-builds/2026-12-28/flux.opmod",
+      "sha256": "5f595a21720fb4eaa933edda09413463b5984eed9fc248b0f0a5162443e2618b",
+      "source_evidence": "outputs/devkit-cache/suite-versions-67c24360/BUILD-MANIFEST.json",
+      "source_commit": "67c24360e13508688854cfa03c79a60e944458d1",
+      "hardware_status": "Version-only rebuild; decoded code image and import/export/relocations equivalent to previous current build. Host, applicable PCM, show and byte-identical repeat build PASS; exact new module hardware check pending.",
+      "previous_current_fallback": "outputs/devkit-cache/suite-versions-previous-67c24360/flux.opmod",
+      "dated_copy": "outputs/current-builds/2026-12-28/flux.opmod"
+    },
+    {
+      "id": "esc.grip",
+      "version": "1.2.7",
+      "path": "outputs/current-builds/2026-12-28/grip.opmod",
+      "sha256": "24eda9086e9ee522f96fbd84a33842604dda1774df9bc4cd6369dbfa6aad5b45",
+      "source_evidence": "outputs/devkit-cache/hits-modern-1228-b/BUILD-MANIFEST.json",
+      "source_commit": "8d4f27bd51fad6132e652c21bfcc7a5f0f76d546",
+      "hardware_status": "Modern default, HITS palette and silent pad selection. Host, PCM and repeat builds passed. Physical OP-1 check pending.",
+      "previous_current_fallback": "outputs/devkit-cache/hits-modern-previous-8d4f27bd/grip.opmod",
+      "dated_copy": "outputs/current-builds/2026-12-28/grip.opmod"
+    }
+  ],
+  "scope": "Local build evidence from current build index. Owner confirmed HITS 2.0.0 and HITSMD 1.1 including DRUMRACK integration on OP-1; no new CPU measurement claimed."
+}

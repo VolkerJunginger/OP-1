@@ -1,3 +1,7 @@
+# Current corresponding source
+
+[FLUKE 2.7.1, HITS 2.0.0, FLUX 1.5, GRIP 1.2.7 source snapshots](FLUKE-2.7.1-Suite-Source.zip). The archive identifies each exact project commit, pinned kit and dependency set. The previous tree below is historical.
+
 # Device source
 
 Use the Blackfin toolchain and the pinned Opus Plugin Kit for each target.

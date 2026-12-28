@@ -1,3 +1,14 @@
+# FLUKE 2.7.1 · HITS 2.0.0 · FLUX 1.5 · GRIP 1.2.7 — 2026-12-28
+
+- Eight independent permanent slots in Melody and Drum; Lift + 1–8 saves, Drop + 1–8 recalls.
+- Modern is the default look. Push state indicators and parameter focus are consistent; unused Shift push actions are hidden. FLUKE no longer has a HITS Overlay option.
+- HITS: shared mods/samples folder, numbered HITS_NN_ filenames, 0 dBFS peak normalization, Modern sample waveform with Start/Attack focus and Length/envelope display.
+- HITS and FLUX share pad visibility, selection and modulation conventions. GRIP Input uses a two-value focus control; white push toggles Kick SC.
+- DRUMRACK hosting integration; FLUKE 2.7.1 supports deleting a hosted engine and its selected FLUKE lane together with Cut + key.
+- Updated English manual and converter.
+
+---
+
 # Changelog
 
 ## 2.6.9 — 2026-12-24

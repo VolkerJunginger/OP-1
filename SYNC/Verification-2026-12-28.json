@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-28",
+  "modules": [
+    {
+      "id": "esc.sync",
+      "version": "2.6",
+      "path": "outputs/current-builds/esc.sync/SYNC.opmod",
+      "sha256": "ee624b839e08d56a8063013f3eeb5dea1ecfd6425e787d929300abb4594211d0",
+      "source_evidence": "outputs/devkit-cache/suite-versions-67c24360/BUILD-MANIFEST.json",
+      "source_commit": "67c24360e13508688854cfa03c79a60e944458d1",
+      "hardware_status": "Version-only rebuild; decoded code image and import/export/relocations equivalent to previous current build. Host, applicable PCM, show and byte-identical repeat build PASS; exact new module hardware check pending.",
+      "previous_current_fallback": "outputs/devkit-cache/suite-versions-previous-67c24360/SYNC.opmod",
+      "dated_copy": "outputs/current-builds/2026-12-28/SYNC.opmod"
+    },
+    {
+      "id": "esc.fxrack",
+      "version": "1.5",
+      "path": "outputs/current-builds/esc.fxrack/fxrack.opmod",
+      "sha256": "459608ed544a00f6f3bf1e358214553c2ea8dc6d782db3e38741a2fee28193f5",
+      "source_evidence": "archive/output-history/2026-12-09/Cleanup-2-6-2026-12-09/Isolated-Rebuild/RESULTS.json",
+      "hardware_status": "No new hardware confirmation"
+    }
+  ],
+  "scope": "Local build evidence from current build index. Owner confirmed HITS 2.0.0 and HITSMD 1.1 including DRUMRACK integration on OP-1; no new CPU measurement claimed."
+}
