@@ -1,5 +1,13 @@
 # Delay Trio changelog
 
+## 1.1.1 — 2027-01-01
+
+Bubbler 1.6.7 | Delayed 1.1.6 | Pitch Delay 1.1.5
+
+- Improved active and inactive grey label contrast (#E2E2EB / #767684).
+- No change to DSP, controls, IDs or SDK baselines.
+- Reproducible Blackfin builds and selected host tests passed; the owner confirmed the equivalent pre-version builds on OP-1. New CPU measurements waived for this UI-only release.
+
 ## 1.1.0 · 2026-12-08
 
 | Device | Version |

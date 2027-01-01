@@ -3,6 +3,7 @@
  * frame hooks or private frame-buffer access. Firmware #246 SDK contracts.
  */
 #include "native_screen.h"
+#include "../../../../shared/op1-ui/label_colors.h"
 #include "op1fw.h"
 #include "native_svg.h"
 static const int identity[9]={1024,0,0,0,1024,0,0,0,1024};
@@ -35,6 +36,10 @@ static void create_text(int slot,int x,int y,int size,int c,int align)
 {
  int index=text_index(slot);if(index<0)return;
  struct text_slot *t=&texts[index];colour(t->rgba,c,255);
+ if(c==OPUS_COLOR_DIM){
+  unsigned ink=slot==25||slot==27?ESC_LABEL_INACTIVE:ESC_LABEL_ACTIVE;
+  t->rgba[0]=ink>>16;t->rgba[1]=(ink>>8)&255;t->rgba[2]=ink&255;
+ }
  /* Alignment 2 is the native right-alignment value: verified against the
   * owner's firmware #246 Opus text-right wrapper (private audit, not bundled). */
  fw_text_new(t->mem,x*1024,y,size,t->rgba,align);

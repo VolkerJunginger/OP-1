@@ -1,17 +1,17 @@
-# one to many 1.0.1
+# one to many 1.0.2
 
-**Release — 2026-12-27.** TRACE, TILT and TWIST are modulators. TANGLE is an instrument. TRACE can receive Link Audio when SYNC is installed and Link Audio receive is enabled.
+**Release — 2027-01-01.** TRACE, TILT and TWIST are modulators. TANGLE is an instrument. TRACE can receive Link Audio when SYNC is installed and Link Audio receive is enabled.
 
-[Download devices and manual (ZIP)](One-To-Many-1.0.1.zip) · [English manual (PDF)](One-To-Many-1.0-Manual-EN.pdf) · [Changelog](CHANGELOG.md) · [Device page and credits](https://volkerjunginger.github.io/OP-1/one-to-many.html)
+[Download devices and manual (ZIP)](One-To-Many-1.0.2.zip) · [English manual (PDF)](One-To-Many-1.0-Manual-EN.pdf) · [Changelog](CHANGELOG.md) · [Device page and credits](https://volkerjunginger.github.io/OP-1/one-to-many.html)
 
 | Device | Version | Function |
 | --- | --- | --- |
-| TRACE | 1.0.9 | Five envelope followers derived from live audio. |
-| TILT | 1.0.2 | Five LFOs with shared rate spread and phase rotation. |
-| TWIST | 1.0.2 | Five LFOs with smooth random morphing and wavefolding. |
-| TANGLE | 1.0.1 | Four-oscillator polyphonic instrument with tilt, rotation, random morphing and fold. |
+| TRACE | 1.0.10 | Five envelope followers derived from live audio. |
+| TILT | 1.0.3 | Five LFOs with shared rate spread and phase rotation. |
+| TWIST | 1.0.3 | Five LFOs with smooth random morphing and wavefolding. |
+| TANGLE | 1.0.2 | Four-oscillator polyphonic instrument with tilt, rotation, random morphing and fold. |
 
-This patch release improves CPU paths and fixes TRACE's Shift overlay alignment and stale routing status. The devices' desired behavior has been confirmed on the original OP-1. Hardware CPU figures are not measured; see the changelog and verification record.
+This patch release improves active and inactive grey label contrast; controls and audio algorithms are unchanged. The owner confirmed the equivalent contrast builds on the original OP-1. No new CPU measurements are claimed.
 
 ## Installation
 
@@ -23,4 +23,4 @@ TRACE uses the OPUS input callback for microphone and FM radio from the first va
 
 Developed by Volker Junginger / ESC_CODE. Thanks to LizardMan and the OPUS contributors. See the [full credits and licenses](https://volkerjunginger.github.io/OP-1/one-to-many.html#credits). The English 1.0 manual remains applicable.
 
-[Corresponding build sources](One-To-Many-1.0.1-Source.zip) · [SHA256SUMS](SHA256SUMS) · [Verification](VERIFICATION.json)
+[Corresponding build sources](One-To-Many-1.0.2-Source.zip) · [SHA256SUMS](SHA256SUMS) · [Verification](VERIFICATION.json)

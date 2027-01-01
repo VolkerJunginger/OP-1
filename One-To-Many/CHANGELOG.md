@@ -1,5 +1,13 @@
 # One to Many — Changelog
 
+## 1.0.2 — 2027-01-01
+
+TRACE 1.0.10 | TILT 1.0.3 | TWIST 1.0.3 | TANGLE 1.0.2
+
+- Improved active and inactive grey label contrast (#E2E2EB / #767684).
+- No change to DSP, controls, IDs or SDK baselines.
+- Reproducible Blackfin builds and selected host tests passed; the owner confirmed the equivalent pre-version builds on OP-1. New CPU measurements waived for this UI-only release.
+
 ## 1.0.1 — 2026-12-27 (Release)
 
 | Device | Version |

@@ -10,11 +10,11 @@ SYNC adds six individual drum sends for Ableton Live, including FLUKE lane mappi
 
 [Device page](https://volkerjunginger.github.io/OP-1/sync.html) · [Download both devices + manual](SYNC/SYNC-2.6-FXRACK-1.5.zip) · [Manual PDF](SYNC/SYNC-2.6-FXRACK-1.5-Manual-EN.pdf) · [Changelog](SYNC/CHANGELOG.md) · [Installation, source and credits](SYNC)
 
-## one to many 1.0.1
+## one to many 1.0.2
 
-TRACE 1.0.9 follows audio envelopes and can use the built-in microphone while SYNC routes Link Audio to Tape/Sampler. TILT 1.0.2 and TWIST 1.0.2 generate related modulation signals. TANGLE 1.0.1 is a four-oscillator polyphonic synth. This release optimizes processing and corrects TRACE's Shift overlay and routing status.
+TRACE 1.0.10 follows audio envelopes and can use the built-in microphone while SYNC routes Link Audio to Tape/Sampler. TILT 1.0.3 and TWIST 1.0.3 generate related modulation signals. TANGLE 1.0.2 is a four-oscillator polyphonic synth. This release improves grey label contrast.
 
-[Device page](https://volkerjunginger.github.io/OP-1/one-to-many.html) · [Download all four devices + manual](One-To-Many/One-To-Many-1.0.1.zip) · [Manual PDF](One-To-Many/One-To-Many-1.0-Manual-EN.pdf) · [Changelog](One-To-Many/CHANGELOG.md) · [Installation and credits](One-To-Many)
+[Device page](https://volkerjunginger.github.io/OP-1/one-to-many.html) · [Download all four devices + manual](One-To-Many/One-To-Many-1.0.2.zip) · [Manual PDF](One-To-Many/One-To-Many-1.0-Manual-EN.pdf) · [Changelog](One-To-Many/CHANGELOG.md) · [Installation and credits](One-To-Many)
 
 ## FLUKE, HITS, FLUX and GRIP
 
@@ -36,9 +36,9 @@ Three SoundHack delay ports by **ESC_CODE**, based on **Tom Erbe’s +bubbler, +
 
 | Device | Version | What it does |
 |---|---|---|
-| [Bubbler](Delay-Trio#bubbler-166) | 1.6.6 | Granular delay with density, timing variation, pitch and reverse grains |
-| [Delayed](Delay-Trio#delayed-115) | 1.1.5 | Tempo-sync delay with resonant filter, Freeze and Smooth LFO |
-| [Pitch Delay](Delay-Trio#pitch-delay-114) | 1.1.4 | Tempo-sync pitch-shifting delay with octave and loop-depth controls |
+| [Bubbler](Delay-Trio#bubbler-167) | 1.6.7 | Granular delay with density, timing variation, pitch and reverse grains |
+| [Delayed](Delay-Trio#delayed-116) | 1.1.6 | Tempo-sync delay with resonant filter, Freeze and Smooth LFO |
+| [Pitch Delay](Delay-Trio#pitch-delay-115) | 1.1.5 | Tempo-sync pitch-shifting delay with octave and loop-depth controls |
 
 [Device page](https://volkerjunginger.github.io/OP-1/delay-trio.html) · [Release ZIP](docs/downloads/delay-trio.zip) · [Manual PDF](Delay-Trio/ESC-Delay-Trio-Manual-EN.pdf) · [Changelog](Delay-Trio/CHANGELOG.md) · [Installation, controls and source](Delay-Trio)
 

@@ -1,35 +1,34 @@
 {
-  "release": "1.0.1",
-  "date": "2026-12-27",
-  "source_commit": "fc626d19bb377608403f060530f837bda534382f",
-  "build_commit": "4e6af702fa81e8d0bde8b622722b3a16de19dba0",
-  "devices": {
-    "esc.tangle": {
-      "version": "1.0.1",
-      "sha256": "801d3522e3068b13b6bfb0bad3018077e3c27bfe03488e043e22d3e95198ed81"
+  "date": "2027-01-01",
+  "source_commit": "f3c2a9af27f20a276fdfeb0cb1ce5c5008116c2b",
+  "test_build_manifest_sha256": "6aca2e7d22f04f2c2dd94655d71c1b11664d01a900686c633087c3d59d5319c8",
+  "hardware": "Owner confirmed all seven 2027-01-01 pre-version contrast modules on the actual original OP-1; new module execution payload and metadata excluding version verified identical. Exact renamed binaries not separately played.",
+  "cpu": "Not newly measured; owner explicitly approved a one-time exception for these contrast-only updates. No RC acceptance record or CPU result is fabricated.",
+  "host": "7/7 selected suites, 54 PCM regression cases, 5 SDK doctors, SVG and repeat Blackfin builds passed. Broad candidate attempt 34/35; unrelated BITSYNTH Node executable unavailable on PATH; retry started separately.",
+  "modules": {
+    "trace.opmod": {
+      "version": "1.0.10",
+      "sha256": "80cbc2b0b586daa8de58705a97287bd40226553c6c491a19c46e8810b44df923",
+      "tested_original_sha256": "42a26ff16e38c62052ead9bbec44803b49db7712b3bb41dc3ceefb1415f73136",
+      "identical_except_manifest_version": true
     },
-    "esc.trace": {
-      "version": "1.0.9",
-      "sha256": "8f35bd4e2b3ed210dbcdc35e2906296408eb694c651e4e6fc03bd81b73cd52d7"
+    "tilt.opmod": {
+      "version": "1.0.3",
+      "sha256": "719f8187692b9a128f18382f9b476f420ac7ea60790a0b6ee5a9193924762853",
+      "tested_original_sha256": "a837d44b812303a6157c9aff7e88eba7c29f87bce4996fab56493c77020ea1e2",
+      "identical_except_manifest_version": true
     },
-    "esc.tilt": {
+    "twist.opmod": {
+      "version": "1.0.3",
+      "sha256": "76866a38f86703d7616c74e07be89e11ebbe17e2d2154e838aeb728fb2139d07",
+      "tested_original_sha256": "ab63e04a664553a0ddd102eff926ff5f89464428a5282204c00de4c26f37fc1e",
+      "identical_except_manifest_version": true
+    },
+    "tangle.opmod": {
       "version": "1.0.2",
-      "sha256": "9b55eae3380b10a6c61eddaa1a7fa6ba2753a5732691edf98acfbd32620c7e20"
-    },
-    "esc.twist": {
-      "version": "1.0.2",
-      "sha256": "b90385101305910716ce98934bbbe1a1f3b9136432234ff00a25607038ae1f46"
+      "sha256": "b512f64fa28f74e56950f08a346cd0ec3799344189fb75ad38b0d0ef02739aec",
+      "tested_original_sha256": "86d28d4101f3f7898e557d3fe0d6db9b9a1026e9816d5eb09917f8e1480985fb",
+      "identical_except_manifest_version": true
     }
-  },
-  "checks": {
-    "binary_reproducibility": 0,
-    "build-1": 0,
-    "build-2": 0,
-    "local_preflight": 0,
-    "registry": 0,
-    "toolchain": 0
-  },
-  "standalone_source_rebuild": "four modules byte-identical",
-  "hardware": "Owner confirmed desired results for all four devices, 2026-12-27; no individual scenario or CPU numbers reported",
-  "cpu": "not measured"
+  }
 }

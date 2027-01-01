@@ -1,0 +1,28 @@
+{
+  "date": "2027-01-01",
+  "source_commit": "f3c2a9af27f20a276fdfeb0cb1ce5c5008116c2b",
+  "test_build_manifest_sha256": "6aca2e7d22f04f2c2dd94655d71c1b11664d01a900686c633087c3d59d5319c8",
+  "hardware": "Owner confirmed all seven 2027-01-01 pre-version contrast modules on the actual original OP-1; new module execution payload and metadata excluding version verified identical. Exact renamed binaries not separately played.",
+  "cpu": "Not newly measured; owner explicitly approved a one-time exception for these contrast-only updates. No RC acceptance record or CPU result is fabricated.",
+  "host": "7/7 selected suites, 54 PCM regression cases, 5 SDK doctors, SVG and repeat Blackfin builds passed. Broad candidate attempt 34/35; unrelated BITSYNTH Node executable unavailable on PATH; retry started separately.",
+  "modules": {
+    "bubbler.opmod": {
+      "version": "1.6.7",
+      "sha256": "fad9844310ac03b73c86e5a8a35c66efe3050da290429fe73608040308340825",
+      "tested_original_sha256": "22f0795c0c16fa67b81142d1edfaab43ef82a0d2f2091506e41cf06deee5b0c8",
+      "identical_except_manifest_version": true
+    },
+    "delayed.opmod": {
+      "version": "1.1.6",
+      "sha256": "e72f956d5034877103aabe2721f6dbc89a8962c12a116160a59296641f6c4b84",
+      "tested_original_sha256": "b999de09c79ac2218dbbb6b06f132c438c0205e7791fc83a2232307d1ab25ad3",
+      "identical_except_manifest_version": true
+    },
+    "pitchdelay.opmod": {
+      "version": "1.1.5",
+      "sha256": "3c0fb8e18a10e1d3bc4cca8b788357dcededb1444b93217e63b371d5f66c2308",
+      "tested_original_sha256": "6b348f984d88404fa1cebd4c69d6c41b6d0a4f7c3c8833f32df101ed1a7ea163",
+      "identical_except_manifest_version": true
+    }
+  }
+}
