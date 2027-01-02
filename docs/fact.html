@@ -17,7 +17,7 @@
       <h1 id="hero-title">FACT</h1>
       <p class="hero-subtitle">Polyphonic note sequencer for OP-1</p>
       <p class="lede">Record up to 16 bars. Move a chord as a group, adjust the timing of individual notes or let ARP play the notes you recorded. Save eight patterns on your OP-1.</p>
-      <div class="actions"><a class="button primary" href="downloads/FACT-1.2.0.zip" download>Download FACT 1.2.0 <span aria-hidden="true">↘</span></a><a class="button" href="manuals/FACT-1.2.0-Manual-EN.pdf" download>Manual (PDF) <span aria-hidden="true">↘</span></a></div>
+      <div class="actions"><a class="button primary" href="downloads/FACT-1.2.1.zip" download>Download FACT 1.2.1 <span aria-hidden="true">↘</span></a><a class="button" href="manuals/FACT-1.2.1-Manual-EN.pdf" download>Manual (PDF) <span aria-hidden="true">↘</span></a></div>
     </div>
     <div class="hero-screens" aria-label="FACT device screens">
       <a href="#performance"><img src="screens/fact-performance.png" alt="FACT performance view with note lengths, bar overview and four encoder controls"><span>PERFORMANCE</span></a>
@@ -26,12 +26,12 @@
       <a href="#memory"><img src="screens/fact-saved.png" alt="FACT with the SAVED 2 pattern confirmation overlay"><span>PATTERN MEMORY</span></a>
     </div>
   </section>
-  <div class="compat"><span>COMPATIBILITY</span><p>Original OP-1 · OPUS Core 2.57 or newer within Core 2 · FACT 1.2.0.</p></div>
+  <div class="compat"><span>COMPATIBILITY</span><p>Original OP-1 · OPUS Core 2.57 or newer within Core 2 · FACT 1.2.1.</p></div>
   <section class="device" id="performance" aria-labelledby="performance-title">
     <div class="device-copy">
       <p class="eyebrow">PLAY THE PATTERN</p><h2 id="performance-title">Performance</h2>
       <p>FACT captures the notes you play rather than generating new melodies. It sequences the selected synth, so the sound remains yours. With an empty pattern, the keyboard plays the synth directly, even with Hold enabled. Once notes exist, keys trigger the sequence.</p>
-      <ul><li><b>Length:</b> one to sixteen bars, four by default. Up to 1,024 note events and six generated active pitches.</li><li><b>Mode:</b> push White to choose DIR or ARP. Turn White for the direction or arpeggio pattern. DIR supports FWD, REV, F+R, JUMP and RJUMP.</li><li><b>Rotate (Green):</b> move the sequence in sixteenth-note steps. <b>Swing:</b> shift offbeat attacks without rewriting the recorded notes.</li><li><b>Scale:</b> constrain playback with a root and scale, or leave Scale off for chromatic playing.</li><li><b>Hold:</b> keep the pattern running without holding the keyboard. Shift + Blue push toggles Follow to track the playing bar. Shift + White browses bars and disables Follow.</li></ul>
+      <ul><li><b>Length:</b> one to sixteen bars, four by default. Up to 1,024 note events and six generated active pitches.</li><li><b>Mode:</b> push White to choose DIR or ARP. Turn White for the direction or arpeggio pattern. DIR supports FWD, REV, F+R, JUMP and RJUMP.</li><li><b>Rotate (Green):</b> move the sequence in sixteenth-note steps. <b>Swing:</b> shift offbeat attacks without rewriting the recorded notes.</li><li><b>Scale:</b> constrain playback with a root and scale, or leave Scale off for chromatic playing.</li><li><b>Hold:</b> keep the pattern running without holding the keyboard.</li><li><b>Follow</b> · Hold Shift and press Blue. A filled blue dot means the view follows the playing bar. An open dot keeps the current bar in view. Turn White one step with Shift held to browse bars and turn Follow off.</li></ul>
     </div>
     <div class="gallery">
       <figure><img src="screens/fact-performance.png" alt="Performance view of a four-bar illustrative pattern" loading="lazy"><figcaption>PERFORMANCE MODE</figcaption></figure>
@@ -133,8 +133,9 @@
   </section>
   <section class="credits" id="install">
     <h2>Install</h2>
-    <p>FACT 1.2.0 requires OPUS Core 2.57 and newer within Core 2. Back up your existing patterns before replacing a version. FACT 1.0.1 banks load as DIR / UP; older builds reject banks saved with a nonzero ARP mode byte. With OPUS developer mode enabled, open disk mode, copy <code>fact.opmod</code> into <code>mods</code>, eject and restart. In Synth mode, choose FACT with Shift + Sequencer.</p>
-    <p class="requirement"><a href="downloads/FACT-1.2.0-Source.zip" download>Source code and build instructions (ZIP)</a> · <a href="https://github.com/VolkerJunginger/OP-1/tree/main/FACT">Changelog and credits</a></p>
+    <p><strong>New in 1.2.1</strong> · Shift + Blue now toggles Follow once per press. Slight movements of White no longer switch Follow off. Your saved patterns keep the same format.</p>
+    <p>FACT 1.2.1 requires OPUS Core 2.57 and newer within Core 2. Back up your patterns. Remove the older FACT in OPUS and restart before installing the update. FACT 1.0.1 banks load as DIR / UP; older builds reject banks saved with a nonzero ARP mode byte. With OPUS developer mode enabled, open disk mode, copy <code>fact.opmod</code> into <code>mods</code>, eject and restart. In Synth mode, choose FACT with Shift + Sequencer.</p>
+    <p class="requirement"><a href="downloads/FACT-1.2.1-Source.zip" download>Source code and build instructions (ZIP)</a> · <a href="https://github.com/VolkerJunginger/OP-1/blob/main/FACT/CHANGELOG.md">Changelog</a> · <a href="https://github.com/VolkerJunginger/OP-1/tree/main/FACT">Credits</a></p>
   </section>
   <section class="credits" id="credits" aria-labelledby="credits-title">
     <h2 id="credits-title">License and credits</h2>

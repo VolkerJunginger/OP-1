@@ -4,11 +4,13 @@ Tools and plugins for the **original Teenage Engineering OP-1**.
 
 [**ESC_CODE device pages**](https://volkerjunginger.github.io/OP-1/)
 
-## FACT 1.2.0
+## FACT 1.2.1
 
 Record polyphonic phrases, edit multiple notes across bars and play stored chords with six arpeggio patterns. FACT runs on the original OP-1 with OPUS Core 2.57 or newer within Core 2.
 
-[Device page](https://volkerjunginger.github.io/OP-1/fact.html) · [Download FACT and manual](FACT/FACT-1.2.0.zip) · [Manual PDF](FACT/FACT-1.2.0-Manual-EN.pdf) · [Source ZIP](FACT/FACT-1.2.0-Source.zip) · [Changelog](FACT/CHANGELOG.md)
+Version 1.2.1 fixes the Follow switch. Hold Shift and press Blue in Performance to follow the playing bar or keep the current bar in view.
+
+[Device page](https://volkerjunginger.github.io/OP-1/fact.html) · [Download FACT and manual](FACT/FACT-1.2.1.zip) · [Manual PDF](FACT/FACT-1.2.1-Manual-EN.pdf) · [Source ZIP](FACT/FACT-1.2.1-Source.zip) · [Changelog](FACT/CHANGELOG.md)
 
 ## SYNC 2.6 and FX RACK 1.5
 

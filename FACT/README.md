@@ -1,8 +1,12 @@
-# FACT 1.2.0
+# FACT 1.2.1
 
 Polyphonic note sequencer for the original OP-1 with firmware 246 and OPUS Core 2.57 or later in Core 2.
 
-[Download FACT and manual](FACT-1.2.0.zip) · [English manual](FACT-1.2.0-Manual-EN.pdf) · [Source code and build instructions](FACT-1.2.0-Source.zip) · [Changelog](CHANGELOG.md)
+[Download FACT and manual](FACT-1.2.1.zip) · [English manual](FACT-1.2.1-Manual-EN.pdf) · [Source code and build instructions](FACT-1.2.1-Source.zip) · [Changelog](CHANGELOG.md)
+
+## Follow in 1.2.1
+
+On the Performance page, hold Shift and press Blue to toggle Follow. A filled dot tracks the playing bar. An open dot keeps the current bar in view. Turning White by a full step with Shift held browses bars and turns Follow off. Smaller movements leave the setting alone.
 
 ## Install
 
@@ -18,4 +22,4 @@ Push Green to return to Performance. Push White to switch DIR / ARP and turn Whi
 
 ## Verification and credits
 
-The original OP-1 hardware test for version 1.2.0 was confirmed by the author. No performance measurements are claimed. Software is GPL-3.0-only. See [license](LICENSE), [name permission and credits](NOTICE.md) and [third-party notices](THIRD-PARTY.md). The source ZIP contains BUILD.md and the matching build inputs.
+The author confirmed the Follow fix on the original OP-1. No performance measurements are claimed. Software is GPL-3.0-only. See [license](LICENSE), [name permission and credits](NOTICE.md) and [third-party notices](THIRD-PARTY.md). The source ZIP contains BUILD.md and the matching build inputs.

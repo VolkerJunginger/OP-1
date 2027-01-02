@@ -1,5 +1,11 @@
 # FACT changelog
 
+## 1.2.1 · 2 January 2027
+
+- Fixed Follow in Performance. Hold Shift and press Blue to toggle it once per press, in both DIR and ARP. A filled blue dot tracks the playing bar. An open dot keeps the current bar in view.
+- Slight movements of White no longer disable Follow. Turn White by one full step with Shift held to browse bars and turn Follow off.
+- Saved patterns, note playback and the Edit controls are unchanged from 1.2.0.
+
 ## 1.2.0 · 2 January 2027
 
 First public release for the original OP-1.
