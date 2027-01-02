@@ -1,0 +1,35 @@
+/* FACT page enhancements; the FLUKE site remains the source of shared tokens. */
+.hero-subtitle { max-width: 22ch; }
+.timing .eyebrow { color: var(--accent); margin-bottom: 14px; }
+.timing-lab { border: 1px solid var(--line); background: var(--panel); border-radius: 8px; padding: clamp(16px, 3vw, 30px); margin-block: 24px 12px; }
+.timing-controls { display: flex; flex-wrap: wrap; gap: 18px; align-items: end; padding-bottom: 20px; }
+.timing-control { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; flex-direction: column; min-width: 145px; color: var(--muted); font: 600 .78rem/1.5 var(--mono); }
+.timing-control select, .timing-control input { font: inherit; color: var(--text); min-height: 44px; }
+.timing-control select { background: var(--bg); border: 1px solid #525357; border-radius: 6px; padding-inline: 12px; }
+.timing-control.swing { display: grid; grid-template-columns: 1fr auto; flex: 1; min-width: 160px; }
+.timing-control.swing output { color: #ffac78; }
+.timing-control input { grid-column: 1/-1; width: 100%; margin: 0; accent-color: #ff8d4e; }
+.timing-lab button { cursor: pointer; font-family: inherit; }
+.timing-lab :is(button,input,select):focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+.timeline { --lane-label: 125px; display: grid; gap: 8px; }
+.beat-labels { margin-left: var(--lane-label); display: grid; grid-template-columns: repeat(4,1fr); color: var(--muted); font: .7rem var(--mono); padding-left: 4px; }
+.timing-row { display: grid; grid-template-columns: var(--lane-label) 1fr; align-items: center; min-width: 0; gap: 0; }
+.lane-label { display: grid; gap: 5px; font-size: .86rem; }
+.lane-label small { color: var(--muted); font: .69rem var(--mono); }
+.lane { overflow: hidden; position: relative; height: 66px; background: #090909; border: 1px solid var(--line); border-right-color: #89898b; border-radius: 2px; }
+.lane::before { content: ""; pointer-events: none; position: absolute; inset: 0; background: repeating-linear-gradient(to right,#89898b 0 1px, transparent 1px 25%), repeating-linear-gradient(to right,#363741 0 1px,transparent 1px 6.25%); }
+.note { position: absolute; display: block; min-width: 2px; height: 8px; border-radius: 0; background: #909295; opacity: .9; }
+.stored .note { background: #f2f1f0; }
+.playing .note { background: var(--accent); }
+.timing-result { border-top: 1px solid var(--line); margin-top: 17px; padding-top: 14px; font-size: .86rem; line-height: 1.5; color: var(--muted); min-height: 42px; }
+.control-tables { display: grid; grid-template-columns: minmax(0,1.15fr) minmax(0,.85fr); gap: 18px; margin-block: 24px; }
+.control-table { min-width: 0; overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); padding: 18px; }
+.control-table h3 { margin: 0 0 12px; font-size: 1rem; letter-spacing: -.025em; }
+.control-table table { width: 100%; border-collapse: collapse; table-layout: auto; font-size: .83rem; line-height: 1.45; }
+.control-table th, .control-table td { text-align: left; vertical-align: top; border-top: 1px solid var(--line); padding: 10px 6px; }
+.control-table thead th { color: var(--muted); font: 600 .67rem/1.5 var(--mono); }
+.control-table tbody th { white-space: nowrap; font-weight: 500; }
+.encoder { width: 7px; height: 7px; border-radius: 50%; display: inline-block; margin-right: 6px; vertical-align: 1px; }
+.blue { background: #4c9ef5; }.green { background: #00ed95; }.white { background: #e6e6e9; }.orange { background: #ff8d4e; }
+@media (max-width: 920px) { .control-tables { grid-template-columns: 1fr; } }
+@media (max-width: 520px) { .timeline { --lane-label: 76px; } .lane-label { font-size: .76rem; } .lane-label small { font-size: .59rem; } .timing-control { min-width: 105px; } .timing-controls { gap: 12px; } .control-table { padding: 10px; } .control-table table { font-size: .73rem; } .control-table th, .control-table td { padding: 8px 4px; } }

@@ -8,5 +8,5 @@
 .encoder-grid dt { font: 600 .67rem/1.5 var(--mono); color: var(--knob); text-transform: uppercase; letter-spacing: .05em; }
 .encoder-grid dd { margin: 3px 0 0; font-size: .88rem; line-height: 1.5; }
 .encoder-grid small { display: block; color: var(--muted); }
-.blue { --knob: #4d9eff; } .green { --knob: #00ed95; } .white { --knob: #fff; } .orange { --knob: #ff3a5d; }
+.blue { --knob: #4d9eff; } .green { --knob: #00ed95; } .white { --knob: #fff; } .orange { --knob: #ff8d4e; }
 .device .note { font-size: .85rem; color: var(--muted); }

@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="FACT is a polyphonic note sequencer for the original OP-1. Record, edit, arpeggiate and transform up to 16 bars of music.">
+<title>FACT · ESC_CODE</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="fact.css">
+</head>
+<body id="top">
+<header class="header wrap"><a href="index.html" class="brand"><img src="screens/esc-code.png" alt="ESC_CODE" width="42" height="24"></a><nav aria-label="OP-1 suites"><a href="fluke.html">FLUKE</a><a href="fact.html" aria-current="page">FACT</a><a href="hitsmd.html">HITSMD</a><a href="one-to-many.html">one to many</a><a href="sync.html">SYNC + FX RACK</a><a href="delay-trio.html">DELAY TRIO</a></nav></header>
+<main class="wrap">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="intro">
+      <p class="eyebrow">OPUS PLUGINS FOR THE ORIGINAL OP-1</p>
+      <h1 id="hero-title">FACT</h1>
+      <p class="hero-subtitle">Polyphonic note sequencer for OP-1</p>
+      <p class="lede">Record up to 16 bars. Move a chord as a group, adjust the timing of individual notes or let ARP play the notes you recorded. Save eight patterns on your OP-1.</p>
+      <div class="actions"><a class="button primary" href="downloads/FACT-1.2.0.zip" download>Download FACT 1.2.0 <span aria-hidden="true">↘</span></a><a class="button" href="manuals/FACT-1.2.0-Manual-EN.pdf" download>Manual (PDF) <span aria-hidden="true">↘</span></a></div>
+    </div>
+    <div class="hero-screens" aria-label="FACT device screens">
+      <a href="#performance"><img src="screens/fact-performance.png" alt="FACT performance view with note lengths, bar overview and four encoder controls"><span>PERFORMANCE</span></a>
+      <a href="#edit"><img src="screens/fact-edit.png" alt="FACT edit view with a selected note in green"><span>EDIT</span></a>
+      <a href="#record"><img src="screens/fact-record.png" alt="FACT recording view with red recording indicator"><span>RECORD</span></a>
+      <a href="#memory"><img src="screens/fact-saved.png" alt="FACT with the SAVED 2 pattern confirmation overlay"><span>PATTERN MEMORY</span></a>
+    </div>
+  </section>
+  <div class="compat"><span>COMPATIBILITY</span><p>Original OP-1 · OPUS Core 2.57 or newer within Core 2 · FACT 1.2.0.</p></div>
+  <section class="device" id="performance" aria-labelledby="performance-title">
+    <div class="device-copy">
+      <p class="eyebrow">PLAY THE PATTERN</p><h2 id="performance-title">Performance</h2>
+      <p>FACT captures the notes you play rather than generating new melodies. It sequences the selected synth, so the sound remains yours. With an empty pattern, the keyboard plays the synth directly, even with Hold enabled. Once notes exist, keys trigger the sequence.</p>
+      <ul><li><b>Length:</b> one to sixteen bars, four by default. Up to 1,024 note events and six generated active pitches.</li><li><b>Mode:</b> push White to choose DIR or ARP. Turn White for the direction or arpeggio pattern. DIR supports FWD, REV, F+R, JUMP and RJUMP.</li><li><b>Rotate (Green):</b> move the sequence in sixteenth-note steps. <b>Swing:</b> shift offbeat attacks without rewriting the recorded notes.</li><li><b>Scale:</b> constrain playback with a root and scale, or leave Scale off for chromatic playing.</li><li><b>Hold:</b> keep the pattern running without holding the keyboard. Shift + Blue push toggles Follow to track the playing bar. Shift + White browses bars and disables Follow.</li></ul>
+    </div>
+    <div class="gallery">
+      <figure><img src="screens/fact-performance.png" alt="Performance view of a four-bar illustrative pattern" loading="lazy"><figcaption>PERFORMANCE MODE</figcaption></figure>
+      <figure><img src="screens/fact-performance-shift.png" alt="Performance Shift controls for root, scale, bar, quantization and Follow" loading="lazy"><figcaption>PERFORMANCE · SHIFT</figcaption></figure>
+    </div>
+  </section>
+  <section class="device reverse" id="arp" aria-labelledby="arp-title">
+    <div class="device-copy">
+      <p class="eyebrow">RECORDED NOTES, NEW PATTERNS</p><h2 id="arp-title">DIR / ARP</h2>
+      <p>Push White to switch between the original directional sequencer and the arpeggiator. Turn White to select a pattern. The active mode label is brighter; both settings are remembered separately.</p>
+      <ul><li><b>UP / DOWN:</b> ascending or descending pitches.</li><li><b>U+D / D+U:</b> alternate directions without repeated endpoints.</li><li><b>ORDER:</b> stored event order. <b>RAND:</b> random eligible pitch.</li></ul>
+      <p>ARP moves forwards through the sequence, playing one pitch from up to six eligible pitches on a fixed 1/16 pulse starting at the first eligible attack. Stored lengths determine availability, velocity is retained, and gates never exceed 1/16 or the remaining source length. Quant does not change ARP rate.</p>
+      <p>Rotate, Swing, Scale, Nudge, probability and cycle conditions still shape the source notes. Short notes between pulses may not sound. Switching mode, changing Length, deleting, splitting or pasting clears the active ARP pool until the next eligible attack. Recording captures the actual keys without arpeggiation.</p>
+    </div>
+    <div class="gallery">
+      <figure><img src="screens/fact-arp-up.png" alt="FACT in ARP mode with UP selected" loading="lazy"><figcaption>ARP · UP</figcaption></figure>
+      <figure><img src="screens/fact-arp-updown.png" alt="FACT in ARP mode with U+D selected" loading="lazy"><figcaption>ARP · UP + DOWN</figcaption></figure>
+    </div>
+  </section>
+  <section class="device" id="record" aria-labelledby="record-title">
+    <div class="device-copy">
+      <p class="eyebrow">CAPTURE A PHRASE</p><h2 id="record-title">Record</h2>
+      <p>Record the actual played pitches and note durations. Quant sets the attack grid at the moment of capture, from fine subdivisions to a whole note, or off for 96-PPQN timing.</p>
+      <ul><li>Press REC to start immediately when playback is running, or after a four-beat count-in when stopped.</li><li>With Lock off, a confirmed new take replaces the pattern. With Lock on, overdub into the existing sequence.</li><li>Stop recording with REC or Orange push to continue in Hold.</li><li>Changing Quant after recording does not move existing notes. Swing remains a separate, non-destructive playback transformation.</li></ul>
+      <p class="requirement">The OP-1 keyboard callback records a fixed local velocity of 100; adjust velocity per note in Edit. FACT stores note events, not audio recordings or Standard MIDI Files.</p>
+    </div>
+    <div class="gallery">
+      <figure><img src="screens/fact-count-in.png" alt="Recording count-in with red number four" loading="lazy"><figcaption>COUNT-IN</figcaption></figure>
+      <figure><img src="screens/fact-record.png" alt="The FACT recording screen, with REC visible and other push actions hidden" loading="lazy"><figcaption>RECORDING</figcaption></figure>
+    </div>
+  </section>
+  <section class="credits timing" id="timing" aria-labelledby="timing-title">
+    <p class="eyebrow">CAPTURE VS. PLAYBACK</p><h2 id="timing-title">Timing, without rewriting the take.</h2>
+    <p>Choose Quant and press Capture to commit the illustrative attacks. Then change Quant again or adjust Swing. Existing stored notes stay in place; only the playback row moves with Swing.</p>
+    <div class="timing-lab">
+      <div class="timing-controls">
+        <label class="timing-control" for="quant">Next capture grid<select id="quant"><option value="0">Off</option><option value="12">1/32</option><option value="24" selected>1/16</option><option value="48">1/8</option><option value="96">1/4</option></select></label>
+        <button class="button primary" id="capture" type="button">Capture notes</button>
+        <label class="timing-control swing" for="swing">Swing <output id="swingValue" for="swing">0%</output><input id="swing" type="range" min="0" max="100" step="1" value="0"></label>
+      </div>
+      <div class="timeline">
+        <div class="beat-labels" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span></div>
+        <div class="timing-row"><div class="lane-label"><strong>Played</strong><small>Input attacks</small></div><div class="lane raw" id="rawLane" aria-hidden="true"></div></div>
+        <div class="timing-row"><div class="lane-label"><strong>Stored</strong><small id="captureGrid">1/16 grid</small></div><div class="lane stored" id="storedLane" aria-hidden="true"></div></div>
+        <div class="timing-row"><div class="lane-label"><strong>Playback</strong><small>After swing</small></div><div class="lane playing" id="playbackLane" aria-hidden="true"></div></div>
+      </div>
+      <div class="timing-result" id="timingResult" role="status" aria-live="polite"></div>
+      <noscript><p>Enable JavaScript to try the timing study. The device information and screenshots work without it.</p></noscript>
+    </div>
+    <p class="requirement">Silent, one-bar timing illustration, not an OP-1 emulator. Each note retains the grid used at capture; Quant Off uses a 1/16 grid for Swing. Note durations are retained.</p>
+  </section>
+  <section class="device" id="edit" aria-labelledby="edit-title">
+    <div class="device-copy">
+      <p class="eyebrow">SINGLE NOTES AND GROUPS</p><h2 id="edit-title">Edit</h2>
+      <p>Work directly with the note events on a piano roll. The bar overview at the top shows the whole pattern, while the editor stays on the chosen bar.</p>
+      <ul>
+        <li>Push Green to edit. Turn Blue for position and Green for pitch. Tap Blue to select a note or insert one at an empty step.</li>
+        <li>Hold Blue for half a second. The selected note stays green while you move the cursor. Tap Blue on another note to add it. Repeat across bars with Shift + White.</li>
+        <li>With the cursor bound, turn Blue to move the group or Green to transpose it. Adjust Length, Velocity, Nudge and Probability relative to each note.</li>
+        <li>Tap Blue while bound to deselect the whole group. White deletes it. SPLIT divides each selected note into Quant-sized fragments.</li>
+      </ul>
+    </div>
+    <div class="gallery">
+      <figure><img src="screens/fact-multi-add.png" alt="Free cursor with retained green notes" loading="lazy"><figcaption>HOLD BLUE · FREE THE CURSOR</figcaption></figure>
+      <figure><img src="screens/fact-multi-bound.png" alt="Group of notes selected for editing" loading="lazy"><figcaption>TAP BLUE · ADD TO SELECTION</figcaption></figure>
+      <figure><img src="screens/fact-edit.png" alt="Edit with one selected note and its musical position, pitch, length and velocity" loading="lazy"><figcaption>SELECTED NOTE</figcaption></figure>
+      <figure><img src="screens/fact-edit-shift.png" alt="Shift edit controls show nudge, probability, bar and quant" loading="lazy"><figcaption>EDIT · SHIFT</figcaption></figure>
+    </div>
+  </section>
+  <section class="device reverse" id="memory" aria-labelledby="memory-title">
+    <div class="device-copy">
+      <p class="eyebrow">KEEP YOUR VARIATIONS</p><h2 id="memory-title">Memory</h2>
+      <p>Save a complete pattern, try a variation and return to it later. FACT retains eight independent persistent pattern banks, separate from FLUKE. Each bank stores the mode, DIR direction and ARP pattern as well as the recorded notes.</p>
+      <ul><li>Hold LIFT and press sound key 1–8 to save. Hold DROP and press a sound key to load.</li><li>In Edit, tap LIFT to copy notes that start in the displayed bar. Navigate with Shift White and tap DROP to replace the destination bar.</li><li>Note lengths, velocity, Nudge, probability and original capture grids travel with the copied notes. The temporary bar clipboard is separate from the persistent banks.</li><li>Numbered overlays confirm saved, loaded, copied and pasted operations.</li></ul>
+    </div>
+    <div class="gallery">
+      <figure><img src="screens/fact-saved.png" alt="Pattern saved overlay for memory 2" loading="lazy"><figcaption>PATTERN SAVED</figcaption></figure>
+      <figure><img src="screens/fact-bar-paste.png" alt="Bar clipboard with PASTED 2 overlay" loading="lazy"><figcaption>BAR PASTED</figcaption></figure>
+    </div>
+  </section>
+  <section class="credits" id="controls" aria-labelledby="controls-title">
+    <h2 id="controls-title">Encoder controls</h2>
+    <p>Push dots show the available action: filled for an active switch or available action, open for an inactive switch. DIR / ARP uses bright and dim labels instead of dots. Shift hides push actions except Follow on Blue in Performance.</p>
+    <div class="control-tables">
+      <div class="control-table"><h3>Performance</h3><table><thead><tr><th>Encoder</th><th>Turn</th><th>Shift + turn</th><th>Push</th><th>Shift + push</th></tr></thead><tbody>
+        <tr><th scope="row"><i class="encoder blue"></i>Blue</th><td>Length</td><td>Root</td><td>Lock / Overdub</td><td>Follow</td></tr>
+        <tr><th scope="row"><i class="encoder green"></i>Green</th><td>Rotate</td><td>Scale</td><td>Edit</td><td>—</td></tr>
+        <tr><th scope="row"><i class="encoder white"></i>White</th><td>Mode value</td><td>Bar</td><td>DIR / ARP</td><td>—</td></tr>
+        <tr><th scope="row"><i class="encoder orange"></i>Orange</th><td>Swing</td><td>Quant</td><td>Hold / finish REC</td><td>—</td></tr>
+      </tbody></table></div>
+      <div class="control-table"><h3>Edit</h3><table><thead><tr><th>Encoder</th><th>Turn</th><th>Shift + turn</th><th>Push</th></tr></thead><tbody>
+        <tr><th scope="row"><i class="encoder blue"></i>Blue</th><td>Position</td><td>Nudge</td><td>Select / Add / Insert · Hold to retain</td></tr>
+        <tr><th scope="row"><i class="encoder green"></i>Green</th><td>Pitch</td><td>Probability</td><td>Exit</td></tr>
+        <tr><th scope="row"><i class="encoder white"></i>White</th><td>Length</td><td>Bar</td><td>Delete selected</td></tr>
+        <tr><th scope="row"><i class="encoder orange"></i>Orange</th><td>Velocity</td><td>Quant</td><td>Hold</td></tr>
+      </tbody></table></div>
+    </div>
+    <p>White push is available in Edit only when a note is selected. Follow is exclusively a Performance action on Shift + Blue push. Press the ordinary Sequencer key to toggle FACT on or off; Shift + Sequencer opens the sequencer list.</p>
+  </section>
+  <section class="credits" id="install">
+    <h2>Install</h2>
+    <p>FACT 1.2.0 requires OPUS Core 2.57 and newer within Core 2. Back up your existing patterns before replacing a version. FACT 1.0.1 banks load as DIR / UP; older builds reject banks saved with a nonzero ARP mode byte. With OPUS developer mode enabled, open disk mode, copy <code>fact.opmod</code> into <code>mods</code>, eject and restart. In Synth mode, choose FACT with Shift + Sequencer.</p>
+    <p class="requirement"><a href="downloads/FACT-1.2.0-Source.zip" download>Source code and build instructions (ZIP)</a> · <a href="https://github.com/VolkerJunginger/OP-1/tree/main/FACT">Changelog and credits</a></p>
+  </section>
+  <section class="credits" id="credits" aria-labelledby="credits-title">
+    <h2 id="credits-title">License and credits</h2>
+    <h3>Device software</h3>
+    <p>© 2026 Volker Junginger / ESC_CODE. FACT is licensed under the <a href="https://www.gnu.org/licenses/gpl-3.0.html">GNU General Public License, version 3 only (GPL-3.0-only)</a>. You may use, modify, port and redistribute it commercially or non-commercially under GPLv3. When distributing binaries, comply with corresponding source obligations and retain applicable license notices. The software is provided without warranty.</p>
+    <h3>Ports and product names</h3>
+    <p>ESC_CODE welcomes ports of FACT to other OP-1 firmware platforms. To the extent of its own rights, ESC_CODE permits the continued use of the name FACT, provided that ESC_CODE is credited as the original author and the port is clearly identified as unofficial. This permission does not include the ESC_CODE logo or imply endorsement.</p>
+    <p>The OPUS Plugin SDK has its own GPLv3 section 7 terms requiring modified versions to be identified and distributed under a different name. Where those terms apply, use a different name unless separately authorized by the relevant rights holder. ESC_CODE's name permission does not waive applicable third-party terms.</p>
+    <h3>Music, manual and artwork</h3>
+    <p>You may release music and recordings you create using FACT, including commercially; you remain responsible for rights to third-party content. © 2026 ESC_CODE. All rights reserved for the manual, website artwork and ESC_CODE logo to the extent owned by ESC_CODE. Third-party materials retain their own licenses.</p>
+    <h3>Credits</h3>
+    <p>Volker Junginger / ESC_CODE: FACT's original note-event and ARP engines, interface, testing and documentation, with transport and controls adapted from ESC_CODE FLUKE and shared ESC_CODE encoder, grid and label code. Thanks to LizardMan for <a href="https://github.com/LizardMan245/opus">OPUS and the Plugin Kit</a> (GPLv3 with additional terms), and Teenage Engineering for the original <a href="https://teenage.engineering/guides/op-1">OP-1</a>. Cycle-based note conditions are inspired by Elektron sequencers; no Elektron code, Marbles-derived FLUKE generator or other third-party DSP is incorporated.</p>
+    <p>Compiled FACT includes Blackfin GCC 13.3.0 libgcc divide and remainder helpers. Copyright © 2005–2023 Free Software Foundation, Inc.; Blackfin support contributed by Analog Devices. These GCC files are GPL-3.0-or-later with the <a href="https://www.gnu.org/licenses/gcc-exception-3.1.html">GCC Runtime Library Exception 3.1</a>. See the <a href="https://github.com/gcc-mirror/gcc/blob/releases/gcc-13.3.0/libgcc/config/bfin/lib1funcs.S">upstream source</a> and included GCC notices. The exception does not replace FACT’s GPLv3 or OPUS SDK obligations.</p>
+    <p>Screen images are desktop renderings of FACT's own drawing callbacks, with illustrative note data. The open preview font is <a href="https://github.com/be5invis/Iosevka">Iosevka</a> by Belleve Invis and contributors, under the <a href="https://openfontlicense.org/">SIL Open Font License 1.1</a>. Native hardware rendering may differ. The source distribution retains LICENSE, NOTICE.md, THIRD-PARTY.md and the upstream SDK, GCC runtime and font notices.</p>
+  </section>
+</main>
+<footer class="wrap footer"><a href="index.html" class="brand"><img src="screens/esc-code.png" alt="ESC_CODE" width="42" height="24"></a><a class="text-link" href="#credits">License &amp; credits</a><a class="text-link" href="#top">Back to top ↑</a></footer>
+<script src="fact.js"></script>
+</body>
+</html>

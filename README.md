@@ -4,6 +4,12 @@ Tools and plugins for the **original Teenage Engineering OP-1**.
 
 [**ESC_CODE device pages**](https://volkerjunginger.github.io/OP-1/)
 
+## FACT 1.2.0
+
+Record polyphonic phrases, edit multiple notes across bars and play stored chords with six arpeggio patterns. FACT runs on the original OP-1 with OPUS Core 2.57 or newer within Core 2.
+
+[Device page](https://volkerjunginger.github.io/OP-1/fact.html) · [Download FACT and manual](FACT/FACT-1.2.0.zip) · [Manual PDF](FACT/FACT-1.2.0-Manual-EN.pdf) · [Source ZIP](FACT/FACT-1.2.0-Source.zip) · [Changelog](FACT/CHANGELOG.md)
+
 ## SYNC 2.6 and FX RACK 1.5
 
 SYNC adds six individual drum sends for Ableton Live, including FLUKE lane mapping, and can follow Live’s transport. FX RACK processes live inputs, Tape tracks or a Link Audio return and records the result as a mono WAV. Both devices require OPUS Core 2.69 or newer on the original OP-1.
