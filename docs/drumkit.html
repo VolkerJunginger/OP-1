@@ -27,7 +27,6 @@ h1{font-size:min(6.7vw,6.1rem);font-weight:700}
   .rack figcaption{font-size:.65rem}
   .button{max-width:100%;text-align:center}
 }
-.rack{min-width:0;margin-top:24px}
 .screen{background:black;color:white;border-radius:4px;padding:3% 4% 5%;font:500 clamp(15px,1.56vw,23px)/1.2 var(--mono)}
 .status{display:flex;justify-content:space-between;font-size:.81em;margin-bottom:.6em}
 .status span:first-child{color:#aaa}
@@ -95,6 +94,7 @@ output{color:var(--text)}
 <p>Hold Shift and press a key. An empty pad opens the browser. A loaded pad opens its editor. Press T1 to browse from the editor. Play normally to hear your kit. Up to six voices can sound together across the rack.</p>
 <ul><li>Turn Blue to choose a device and Green to choose an engine. The browser shows five rows at a time. Keep turning to scroll through longer lists.</li><li>Press T1 or push blue or green to load it. Press Drum to cancel.</li><li>Press T1 again to replace an engine. Choose <strong>none</strong> to clear only the pad.</li>
 <li>To remove both the engine and its active FLUKE lane, select the pad with Shift, release Shift, then hold Cut and press the same key.</li></ul>
+</div>
 <figure class="rack">
 <div class="screen">
 <div class="status"><span>drumkit</span><span>pad 01</span></div>
@@ -106,13 +106,6 @@ output{color:var(--text)}
 </div>
 <figcaption><span>Try the browser</span><output id="result" aria-live="polite"></output></figcaption>
 </figure>
-</div>
-<dl class="pack">
-<div><dt>HITS</dt><dd>17 synth models and a sampler. Choose Sampler and push blue to browse WAV files in <code>mods/samples/</code>.</dd></div>
-<div><dt>HITSFM</dt><dd>Shape a sound with three FM operators and four routing options. Start with a kick, snare, closed or open hi-hat, cymbal, tom or bell, or build your own from Init.</dd></div>
-<div><dt>HITSMD</dt><dd>33 machines across the TRX, EFM, P-I and GND families. Try TRX-BD for the kick and EFM-SD for the snare.</dd></div>
-<div><dt>HITSPO</dt><dd>Ten percussion models, from short rimshots and shakers to a clap with adjustable spread.</dd></div>
-</dl>
 </section>
 <section class="device reverse" id="fluke">
 <div class="device-copy">
