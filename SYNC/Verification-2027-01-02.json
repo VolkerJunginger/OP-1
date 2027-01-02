@@ -1,0 +1,36 @@
+{
+  "date": "2027-01-02",
+  "project_revision": "5b83a6de4d0d466ee1135846faf9825d8ac884e7",
+  "source_archive": "DRUMKIT-1.0.1-Collection-Source.zip",
+  "source_sha256": "7f4d682056967854470fa556947aa3de81d519bf0283edc6528f9ce2ae58df43",
+  "modules": [
+    {
+      "id": "esc.sync",
+      "version": "2.7.1",
+      "filename": "sync.opmod",
+      "sha256": "46651c56872146f72cfacdd8f9e85db29e67994a41d3944fdd57b31c93a94dd6"
+    },
+    {
+      "id": "esc.fxrack",
+      "filename": "fxrack.opmod",
+      "version": "1.5.2",
+      "sha256": "43379e41c9244ceffab567c54af56b75e0faf39cae1a5711243e8bd89ef684a3",
+      "source_archive": "FXRACK-1.5.2-Source.zip",
+      "source_sha256": "57c6b83b6bb105b0d0edb73d99c1437039cbc8285edb639b71d59ee657a5e9d2",
+      "project_revision": "3b5dfc9fcff89e5e5ae1fafba36285d25fedd080"
+    }
+  ],
+  "checks": {
+    "host_suites": 35,
+    "infrastructure": 65,
+    "doctors": 5,
+    "pcm_regression_cases": 94,
+    "ui_states": 349,
+    "device_count": 9,
+    "builds_per_device": 2
+  },
+  "checks_scope": "Initial nine modules. FX RACK independently passed the same checks with two matching Blackfin builds and an identical rebuild from its own source archive.",
+  "hardware": "Author confirmed the released builds on the original OP-1. No new performance measurements.",
+  "manual": "SYNC-2.7.1-FXRACK-1.5.2-Manual-EN.pdf",
+  "manual_sha256": "fbf90c2e0dc3860ae4aee395a72f7326bad9b978af33309e101b1453738c7401"
+}

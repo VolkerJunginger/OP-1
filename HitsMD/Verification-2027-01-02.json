@@ -1,0 +1,27 @@
+{
+  "date": "2027-01-02",
+  "project_revision": "5b83a6de4d0d466ee1135846faf9825d8ac884e7",
+  "source_archive": "DRUMKIT-1.0.1-Collection-Source.zip",
+  "source_sha256": "7f4d682056967854470fa556947aa3de81d519bf0283edc6528f9ce2ae58df43",
+  "modules": [
+    {
+      "id": "esc.hitsmd",
+      "version": "1.2.0",
+      "filename": "hitsmd.opmod",
+      "sha256": "4b8b2e606da98ff290ef2660471007aba8cff2885aabb38ee0777857b92135f1"
+    }
+  ],
+  "checks": {
+    "host_suites": 35,
+    "infrastructure": 65,
+    "doctors": 5,
+    "pcm_regression_cases": 94,
+    "ui_states": 349,
+    "device_count": 9,
+    "builds_per_device": 2
+  },
+  "checks_scope": "Complete nine-module collection. Two matching Blackfin builds and an identical rebuild from extracted sources.",
+  "hardware": "Author confirmed the released builds on the original OP-1. No new performance measurements.",
+  "manual": "HITSMD-1.2.0-Manual-EN.pdf",
+  "manual_sha256": "8d750f91c6e5d6455661b275313d2f1db169724b454c321334c58e1c1b90c6ea"
+}

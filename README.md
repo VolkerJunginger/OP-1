@@ -4,6 +4,14 @@ Tools and plugins for the **original Teenage Engineering OP-1**.
 
 [**ESC_CODE device pages**](https://volkerjunginger.github.io/OP-1/)
 
+## DRUMKIT 1.0.1
+
+Mix HITS, HITSMD, HITSPO and HITSFM on 24 keys. The complete download includes all ten devices, six illustrated manuals and the HITS Sample Converter. For a smaller setup, install DRUMKIT with at least one HITS instrument.
+
+[**Download the complete set**](docs/downloads/DRUMKIT-1.0.1-Collection.zip) · [Watch the demo and explore the kit](https://volkerjunginger.github.io/OP-1/drumkit.html) · [Host only](Drumkit/DRUMKIT-1.0.1.zip) · [Manual](docs/manuals/DRUMKIT-1.0.1-Manual-EN.pdf) · [Changelog](Drumkit/CHANGELOG.md)
+
+[Build sources for the nine drum and sync devices](Drumkit/DRUMKIT-1.0.1-Collection-Source.zip) · [FX RACK source](SYNC/FXRACK-1.5.2-Source.zip)
+
 ## FACT 1.2.1
 
 Record polyphonic phrases, edit multiple notes across bars and play stored chords with six arpeggio patterns. FACT runs on the original OP-1 with OPUS Core 2.57 or newer within Core 2.
@@ -12,11 +20,11 @@ Version 1.2.1 fixes the Follow switch. Hold Shift and press Blue in Performance 
 
 [Device page](https://volkerjunginger.github.io/OP-1/fact.html) · [Download FACT and manual](FACT/FACT-1.2.1.zip) · [Manual PDF](FACT/FACT-1.2.1-Manual-EN.pdf) · [Source ZIP](FACT/FACT-1.2.1-Source.zip) · [Changelog](FACT/CHANGELOG.md)
 
-## SYNC 2.6 and FX RACK 1.5
+## SYNC 2.7.1 and FX RACK 1.5.2
 
-SYNC adds six individual drum sends for Ableton Live, including FLUKE lane mapping, and can follow Live’s transport. FX RACK processes live inputs, Tape tracks or a Link Audio return and records the result as a mono WAV. Both devices require OPUS Core 2.69 or newer on the original OP-1.
+Route six FLUKE lanes or six individual drum pads to Live over Link Audio. Process inputs or Tape in FX RACK and save recordings in `mods/samples/`. Remove old copies of SYNC before installing `sync.opmod`.
 
-[Device page](https://volkerjunginger.github.io/OP-1/sync.html) · [Download both devices + manual](SYNC/SYNC-2.6-FXRACK-1.5.zip) · [Manual PDF](SYNC/SYNC-2.6-FXRACK-1.5-Manual-EN.pdf) · [Changelog](SYNC/CHANGELOG.md) · [Installation, source and credits](SYNC)
+[Device page](https://volkerjunginger.github.io/OP-1/sync.html) · [Download ZIP](docs/downloads/SYNC-2.7.1-FXRACK-1.5.2.zip) · [English manual](docs/manuals/SYNC-2.7.1-FXRACK-1.5.2-Manual-EN.pdf) · [Changelog](SYNC/CHANGELOG.md)
 
 ## one to many 1.0.2
 
@@ -26,17 +34,17 @@ TRACE 1.0.10 follows audio envelopes and can use the built-in microphone while S
 
 ## FLUKE, HITS, FLUX and GRIP
 
-**FLUKE 2.7.1** sequences melodies and six drum lanes with live loop recording, quantization and LOCK overdub. **HITS 2.0.0** pairs 17 synthesis models with six user sample slots. **FLUX 1.5** adds two independent LFOs per HITS pad, and **GRIP 1.2.7** shapes dynamics on synth, drum and master FX. The full set requires an original OP-1 with firmware 246 and Opus core 2.57 or newer.
+**FLUKE 2.8.0** sequences melodies and six drum lanes. **HITS 2.1.0** supplies synthesis and samples. **FLUX 1.6.0** modulates up to twelve parameters across six sounding pads. **GRIP 1.3.0** adds kick sidechain compression. All four integrate with DRUMKIT.
 
-With SYNC 2.6, FLUKE can follow Link Start/Stop and send its six drum lanes to Ableton Live over Link Audio. HITS sample pads offer four 8-bit Resample settings and a clean playback mode.
+[Device page](https://volkerjunginger.github.io/OP-1/fluke.html) · [Download ZIP](docs/downloads/FLUKE-2.8.0-Devices.zip) · [English manual](docs/manuals/FLUKE-2.8.0-Manual-EN.pdf) · [Changelog](Fluke/CHANGELOG.md) · [HITS Sample Converter](https://volkerjunginger.github.io/OP-1/HITS-Sample-Converter.html)
 
-[Device page](https://volkerjunginger.github.io/OP-1/fluke.html) · [Download all four](docs/downloads/op1-devices.zip) · [English manual](docs/manuals/FLUKE-2.7-Manual-EN.pdf) · [HITS Sample Converter](https://volkerjunginger.github.io/OP-1/HITS-Sample-Converter.html) · [Changelog](Fluke/CHANGELOG.md) · [Installation](Fluke/README.md)
+## HITS Engines
 
-## HITSMD 1.1
+Play each instrument on its own or select it per pad in DRUMKIT.
 
-33 drum synthesis models, 24 pads and six shared voices on the original OP-1. Requires OPUS Core 2.69. Separate installation; integrates with FLUKE, FLUX, GRIP and SYNC.
-
-[Device page](https://volkerjunginger.github.io/OP-1/hitsmd.html) · [Download ZIP](docs/downloads/HITSMD-1.1.zip) · [English manual](docs/manuals/HITSMD-1.1-Manual-EN.pdf) · [Changelog](HitsMD/CHANGELOG.md) · [Installation](HitsMD/README.md)
+- **HITSMD 1.2.0** · [Device page](https://volkerjunginger.github.io/OP-1/hits-engines.html#hitsmd) · [Download ZIP](docs/downloads/HITSMD-1.2.0.zip) · [English manual](docs/manuals/HITSMD-1.2.0-Manual-EN.pdf) · [Changelog](HitsMD/CHANGELOG.md)
+- **HITSPO 1.0.0** · [Device page](https://volkerjunginger.github.io/OP-1/hits-engines.html#hitspo) · [Download ZIP](docs/downloads/HITSPO-1.0.0.zip) · [English manual](docs/manuals/HITSPO-1.0.0-Manual-EN.pdf) · [Changelog](HitsPO/CHANGELOG.md)
+- **HITSFM 1.0.0** · [Device page](https://volkerjunginger.github.io/OP-1/hits-engines.html#hitsfm) · [Download ZIP](docs/downloads/HITSFM-1.0.0.zip) · [English manual](docs/manuals/HITSFM-1.0.0-Manual-EN.pdf) · [Changelog](HitsFM/CHANGELOG.md)
 
 ## ESC Delay Trio 1.1.0
 

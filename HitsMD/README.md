@@ -1,21 +1,23 @@
-# HITSMD 1.1
+# HITSMD 1.2.0
 
-A 33-model drum synthesizer for the original OP-1, created by Volker Junginger / ESC_CODE. 24 pads, up to six simultaneous voices, model-specific parameters, choke groups and SRR. Requires firmware 246 and OPUS Core 2.69 or newer.
+[Device page](https://volkerjunginger.github.io/OP-1/hitsmd.html) · [Download ZIP](https://raw.githubusercontent.com/VolkerJunginger/OP-1/main/docs/downloads/HITSMD-1.2.0.zip) · [English manual](https://raw.githubusercontent.com/VolkerJunginger/OP-1/main/docs/manuals/HITSMD-1.2.0-Manual-EN.pdf) · [Changelog](https://github.com/VolkerJunginger/OP-1/blob/main/HitsMD/CHANGELOG.md)
 
-[Device page](https://volkerjunginger.github.io/OP-1/hitsmd.html) · [Installation ZIP](../docs/downloads/HITSMD-1.1.zip) · [English manual (PDF)](../docs/manuals/HITSMD-1.1-Manual-EN.pdf) · [Changelog](CHANGELOG.md)
+Select HITSMD in Drum or choose a machine on an empty DRUMKIT pad. Push Blue in standalone mode to cycle machines. Hold Shift and play a key to select a pad silently. See the machine tables in the manual for the additional orange control.
 
-## Install
+Models are adapted from [MNMD](https://github.com/mmockett/OP-XY-MNMD) with headers from [open-xy](https://github.com/etcetc000/open-xy). Both projects retain their MIT notices. This independent project is unaffiliated with Elektron and Teenage Engineering.
 
-Back up existing mods. Remove older HITSMD builds, eject and restart. Extract the ZIP, copy hitsmd.opmod into mods, eject and restart. Select HITSMD from the Drum engine list. HITSMD is an alternative to HITS, not a required update to the FLUKE pack.
+## Installation
 
-The FLUKE mini-keyboard shows lane activity and selection; Orange push toggles Drum Hold when FLUKE is active. Companion integration is implemented for FLUX, GRIP and SYNC; DRUMRACK integration with the current binary was confirmed on the OP-1 by the owner on 28 December 2026. See the manual for controls.
+Use the original OP-1 with firmware 246 and OPUS Core 2.69 or newer in the 2.x series for the complete setup. Back up your sounds, kits and mods.
 
-## Credits
+1. Remove older copies of the modules you plan to update. Remove the earlier DRUMRACK host before installing DRUMKIT. Eject the drive and restart the OP-1.
+2. Enter Disk mode again with Shift + COM, then T3. Copy the desired `.opmod` files to `mods/`. Eject and restart again.
+3. Enable the modules in OPUS. Check the names and versions in the Mod List. Keep the providers used by saved kits installed. Older DRUMRACK kits may need rebuilding.
 
-The drum synthesis models are adapted from [MNMD](https://github.com/mmockett/OP-XY-MNMD); the [open-xy](https://github.com/etcetc000/open-xy) SDK headers are used in the port. Both upstream projects provide MIT licenses, included in the ZIP and source. Thanks to LizardMan for OPUS. HITSMD is an independent implementation and is not affiliated with Elektron or Teenage Engineering.
+## Release checks and source
 
-## Verification
+The author tested the released modules on an original OP-1. Two Blackfin builds and the build from the extracted source archive matched the tested files byte for byte. No new CPU, memory or dropout figures are claimed.
 
-Local host, native integration and repeat Blackfin builds passed. The owner confirmed HITSMD 1.1 and DRUMRACK integration on the OP-1 on 28 December 2026; no CPU measurement is claimed.
+[Corresponding source and build scripts](https://raw.githubusercontent.com/VolkerJunginger/OP-1/main/Drumkit/DRUMKIT-1.0.1-Collection-Source.zip) · [Project and credits](https://github.com/VolkerJunginger/OP-1/tree/main/HitsMD)
 
-[Corresponding source](Source/HITSMD-1.1-Source.zip) · [Verification](Verification-1.1.json)
+Created by Volker Junginger / ESC_CODE. See the notices in the ZIP for component credits and licensing.

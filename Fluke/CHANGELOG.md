@@ -1,3 +1,13 @@
+# FLUKE 2.8.0 · HITS 2.1.0 · FLUX 1.6.0 · GRIP 1.3.0 — 2027-01-02
+
+- FLUKE 2.8.0 follows the selected DRUMKIT pad. Return with T1 to edit a loaded sound or browse for an empty pad. Hold Cut and press the selected key to remove its sound and active lane together.
+- HITS 2.1.0 shares six simultaneous voices across 24 pads and supplies synthesized drums and a sample engine to DRUMKIT. The sample editor shows Start, Attack, the waveform and the playback range.
+- FLUX 1.6.0 follows HITS, HITSMD, HITSPO, HITSFM and DRUMKIT targets. Two independent LFOs per pad can drive up to twelve modulations on six sounding pads.
+- GRIP 1.3.0 can use the kit’s kick signal for sidechain compression. Check Kick SC with White in the Drum FX slot.
+- Updated control contrast and active indicators. Use the four files from the same package.
+
+---
+
 # FLUKE 2.7.1 · HITS 2.0.0 · FLUX 1.5 · GRIP 1.2.7 — 2026-12-28
 
 - Eight independent permanent slots in Melody and Drum; Lift + 1–8 saves, Drop + 1–8 recalls.

@@ -1,0 +1,45 @@
+{
+  "date": "2027-01-02",
+  "project_revision": "5b83a6de4d0d466ee1135846faf9825d8ac884e7",
+  "source_archive": "DRUMKIT-1.0.1-Collection-Source.zip",
+  "source_sha256": "7f4d682056967854470fa556947aa3de81d519bf0283edc6528f9ce2ae58df43",
+  "modules": [
+    {
+      "id": "esc.fluke",
+      "version": "2.8.0",
+      "filename": "fluke.opmod",
+      "sha256": "fbf0577fd3e4b4969530af690fd0c3440ba540436a15ca54b48669e32daba2b3"
+    },
+    {
+      "id": "esc.hits",
+      "version": "2.1.0",
+      "filename": "hits.opmod",
+      "sha256": "0041a46c1e684828628dc7cda015bb85d21d5425eb32621b1b5fc83e86d71ade"
+    },
+    {
+      "id": "esc.flux",
+      "version": "1.6.0",
+      "filename": "flux.opmod",
+      "sha256": "b2932a33860e34c77e021b781249323f392c5fbfb2a7fac142ae4eb6907b637a"
+    },
+    {
+      "id": "esc.grip",
+      "version": "1.3.0",
+      "filename": "grip.opmod",
+      "sha256": "7596a8ff9f4e4894b59ffb8bc483e4a42b8305a3b69d2c926fde02b06d2bec89"
+    }
+  ],
+  "checks": {
+    "host_suites": 35,
+    "infrastructure": 65,
+    "doctors": 5,
+    "pcm_regression_cases": 94,
+    "ui_states": 349,
+    "device_count": 9,
+    "builds_per_device": 2
+  },
+  "checks_scope": "Complete nine-module collection. Two matching Blackfin builds and an identical rebuild from extracted sources.",
+  "hardware": "Author confirmed the released builds on the original OP-1. No new performance measurements.",
+  "manual": "FLUKE-2.8.0-Manual-EN.pdf",
+  "manual_sha256": "b6c420ab43ba5b1dfbc9e627387487dd859acd08b3229e5354759fffec544211"
+}

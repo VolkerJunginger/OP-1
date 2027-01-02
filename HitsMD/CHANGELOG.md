@@ -1,3 +1,11 @@
+# HITSMD 1.2.0 — 2027-01-02
+
+- Load individual machines in DRUMKIT or play HITSMD as a standalone instrument.
+- Hold Shift and push White to switch between Filter and the machine parameter where available. Hold Shift and push Orange to access the extra control on 15 machines. Shift + Green adjusts pad Level.
+- Updated FLUX targets and the routing of six voices to SYNC. The English manual lists all 33 machines and the controls on each encoder.
+
+---
+
 # HITSMD 1.1 — 2026-12-28
 
 - DRUMRACK hosting, common pad selection and visibility rules, FLUKE/FLUX integration.

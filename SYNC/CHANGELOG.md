@@ -1,3 +1,14 @@
+# SYNC 2.7.1 · FX RACK 1.5.2 — 2027-01-02
+
+- Route DRUMKIT, HITS, HITSMD, HITSPO and standalone HITSFM to six individual mono channels over Link Audio. SYNC 2.7.1 fixes silent individual outputs with standalone HITSFM.
+- FLUKE lanes map to Drum 1–6. With another sequencer, play up to six different pads in order. Press Shift + Drum to clear the learned map.
+- Updated Link Audio buffering, USB recovery and the settings panel. The production build excludes the diagnostic logger.
+- The module is named `sync.opmod`. Remove older copies including `SYNC.opmod` before updating.
+- FX RACK saves new takes in `mods/samples/` and skips occupied file names and pending imports. Older takes remain in `mods/records/`.
+- FX RACK scans Tape clips only when the rack and a Tape input are active. It avoids sorting unchanged lists and checks contiguous blocks together during reverse and variable-speed playback.
+
+---
+
 # SYNC 2.6 — 2026-12-28
 
 - Improved drum-provider integration, compatible DRUMRACK/HITS/HITSMD lane mapping and Link Audio channel handling.

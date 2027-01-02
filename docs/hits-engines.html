@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="HITS Engines: HITSMD, HITSPO and HITSFM drum synthesizers for the original OP-1.">
+  <title>HITS Engines · ESC_CODE</title>
+  <link rel="stylesheet" href="style.css?v=278bacab3e04">
+  <style>
+    .engines-intro { display: grid; grid-template-columns: minmax(0,1.1fr) minmax(0,1fr); align-items: center; gap: clamp(20px,4vw,48px); padding: clamp(32px, 5vw, 58px) 0 26px; }
+    .engines-intro .eyebrow { margin-bottom: 12px; }
+    .engines-intro h1 { font-size: clamp(2.85rem, 6vw, 5.3rem); line-height: 1.02; letter-spacing: -.06em; }
+    .engines-intro .lede { max-width: 64ch; margin: 15px 0 0; font-size: 1.03rem; }
+    .engines-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: clamp(16px,3vw,32px); padding: 26px 0; }
+    .engine { min-width: 0; display: flex; flex-direction: column; gap: 12px; }
+    .engines-intro figure { padding: 8px; }
+    .engines-intro figure img { aspect-ratio: 2 / 1; object-fit: contain; background: #000; }
+    .engine-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 12px; }
+    .engine h2 { font-size: clamp(1.75rem,3vw,2.4rem); line-height: 1.05; letter-spacing: -.045em; }
+    .engine p { color: var(--muted); line-height: 1.55; margin: 0; font-size: .92rem; }
+    .engine .model-count { color: var(--accent); font-weight: 650; }
+    .engine .actions { margin-top: auto; padding-top: 5px; gap: 8px; }
+    .engine .button { padding: 8px 12px; min-height: 40px; }
+    .engine .release-note { font-size: .79rem; }
+    .shared { padding: 20px 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 14px 32px; }
+    .shared h2 { font-size: 1.25rem; letter-spacing: -.035em; line-height: 1.2; margin-bottom: 7px; }
+    .shared p { color: var(--muted); margin: 0; font-size: .88rem; line-height: 1.6; }
+    .engines-footer { padding: 14px 0 28px; border-top: 1px solid var(--line); }
+    .engines-footer summary { cursor: pointer; color: var(--blue); font-size: .88rem; font-weight: 600; }
+    .engines-footer p { max-width: 95ch; margin: 9px 0 0; color: var(--muted); font-size: .8rem; line-height: 1.6; }
+    .engines-footer a { color: var(--blue); text-decoration: underline; text-underline-offset: .15em; overflow-wrap: anywhere; }
+    @media (min-width: 901px) and (max-width: 1150px) {
+      .engine-heading { flex-direction: column; }
+    }
+    @media (max-width: 900px) {
+      .engines-grid { grid-template-columns: 1fr; gap: 28px; }
+    }
+    @media (max-width: 680px) {
+      .engines-intro, .shared { grid-template-columns: 1fr; }
+      .engine h2 { font-size: 1.85rem; }
+    }
+  </style>
+</head>
+<body id="top">
+<header class="header wrap">
+  <a href="index.html" class="brand"><img src="screens/esc-code.png" alt="ESC_CODE" width="42" height="24"></a>
+  <nav aria-label="OP-1 suites"><a href="drumkit.html">DRUMKIT</a><a href="fluke.html">FLUKE</a><a href="hits-engines.html" aria-current="page">HITS ENGINES</a><a href="fact.html">FACT</a><a href="one-to-many.html">one to many</a><a href="sync.html">SYNC + FX RACK</a><a href="delay-trio.html">DELAY TRIO</a></nav>
+</header>
+<main class="wrap">
+  <section class="engines-intro" aria-labelledby="title">
+    <div>
+      <p class="eyebrow">OPUS PLUGINS FOR THE ORIGINAL OP-1</p>
+      <h1 id="title">HITS Engines</h1>
+      <p class="lede">Build a kit from 43 drum models and eight FM presets. Play each of the three synthesizers on its own or mix them pad by pad in <a href="drumkit.html">DRUMKIT</a>.</p>
+    </div>
+    <figure><img src="screens/hitspo.png" alt="HITSPO kick model with pitch, punch, drive and decay controls" width="640" height="320"></figure>
+  </section>
+  <div class="compat"><span>COMPATIBILITY</span><p>Original OP-1 · Firmware 246 · OPUS Core 2.69+</p></div>
+  <section class="engines-grid" id="engines" aria-label="Drum synthesizers">
+    <article class="engine" id="hitsmd">
+      <div class="engine-heading"><h2>HITSMD</h2><span class="version">1.2.0</span></div>
+      <p class="model-count">33 drum synthesis models</p>
+      <p>TRX, EFM, physical-model and ground families. Model-specific controls, pad filtering and sample-rate reduction.</p>
+      <div class="actions">
+        <a class="button primary" href="downloads/HITSMD-1.2.0.zip" download>Download 1.2.0 (ZIP) ↘</a>
+        <a class="button" href="manuals/HITSMD-1.2.0-Manual-EN.pdf">Manual (PDF) ↗</a>
+        <a class="text-link" href="https://github.com/VolkerJunginger/OP-1/blob/main/HitsMD/CHANGELOG.md">Changelog ↗</a>
+      </div>
+    </article>
+    <article class="engine" id="hitspo">
+      <div class="engine-heading"><h2>HITSPO</h2><span class="version">1.0.0</span></div>
+      <p class="model-count">10 PERC drum models</p>
+      <p>Kick, snare, hi-hat, clap, perc, tom, cymbal, rimshot, cowbell and shaker. Seven sound macros with the original PERC filters.</p>
+      <div class="actions">
+        <a class="button primary" href="downloads/HITSPO-1.0.0.zip" download>Download 1.0.0 (ZIP) ↘</a>
+        <a class="button" href="manuals/HITSPO-1.0.0-Manual-EN.pdf">Manual (PDF) ↗</a>
+        <a class="text-link" href="https://github.com/VolkerJunginger/OP-1/blob/main/HitsPO/CHANGELOG.md">Changelog ↗</a>
+      </div>
+    </article>
+    <article class="engine" id="hitsfm">
+      <div class="engine-heading"><h2>HITSFM</h2><span class="version">1.0.0</span></div>
+      <p class="model-count">8 presets · 3 FM operators</p>
+      <p>Start with a kick, snare or hi-hat. Press the white encoder to select an operator, then shape its waveform, tuning, level and decay. The display shows how the three operators connect.</p>
+      <p>Hold Shift and press the blue encoder to cycle through Serial, Parallel, Hybrid and Additive routing.</p>
+      <div class="actions">
+        <a class="button primary" href="downloads/HITSFM-1.0.0.zip" download>Download 1.0.0 (ZIP) ↘</a>
+        <a class="button" href="manuals/HITSFM-1.0.0-Manual-EN.pdf">Manual (PDF) ↗</a>
+        <a class="text-link" href="https://github.com/VolkerJunginger/OP-1/blob/main/HitsFM/CHANGELOG.md">Changelog ↗</a>
+      </div>
+    </article>
+  </section>
+  <section class="shared" id="shared" aria-label="Shared features and integration">
+    <div><h2>Play &amp; edit</h2><p>24 pads and six shared voices per device. Per-pad level, choke groups, Shift controls and silent pad editing.</p></div>
+    <div><h2>Companion devices</h2><p><a href="fluke.html">FLUKE sequencing, FLUX modulation and GRIP kick sidechain</a> work with all three engines. <a href="sync.html">SYNC</a> sends six individual outputs over Link Audio. Use SYNC 2.7.1 for 6 Outs with standalone HITSFM.</p></div>
+    <div><h2>Installation</h2><p>Remove older builds, eject and restart. Copy the .opmod to mods, eject and restart. Select the device in the Drum engine list.</p></div>
+    <div><h2>Test status</h2><p>Host tests and reproducible Blackfin builds passed. The author tested all three releases on the original OP-1. The screen image is a desktop preview.</p></div>
+  </section>
+  <footer class="engines-footer" id="credits">
+    <details>
+      <summary>Credits &amp; licenses</summary>
+      <p>OP-1 ports and interfaces by Volker Junginger / ESC_CODE. HITSMD adapts <a href="https://github.com/mmockett/OP-XY-MNMD">MNMD</a> and <a href="https://github.com/etcetc000/open-xy">open-xy</a> SDK headers (MIT). HITSPO adapts Serhii Tonkoshkuryk’s PERC in <a href="https://github.com/pcppcp/op1r">OP1R</a> (GPL-3.0-or-later with the OP1R firmware-combination permission), following Eric Lewis’s <a href="https://github.com/ericlewis/libpo32">libpo32</a> reference (MIT). Retain notices and provide corresponding source when distributing HITSPO. Thanks to LizardMan for <a href="https://github.com/LizardMan245/opus">OPUS</a>. HITSFM uses an original three-operator synthesis engine by ESC_CODE. All three projects are independent, unofficial and unaffiliated with Teenage Engineering, Elektron or Sonic Charge. <a href="https://github.com/VolkerJunginger/OP-1/tree/main/HitsMD/Source">HITSMD source</a> · <a href="https://github.com/VolkerJunginger/OP-1/blob/main/HitsMD/CHANGELOG.md">Changelog</a>.</p>
+    </details>
+  </footer>
+</main>
+</body>
+</html>
