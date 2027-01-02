@@ -27,7 +27,7 @@ h1{font-size:min(6.7vw,6.1rem);font-weight:700}
   .rack figcaption{font-size:.65rem}
   .button{max-width:100%;text-align:center}
 }
-.rack{min-width:0}
+.rack{min-width:0;margin-top:24px}
 .screen{background:black;color:white;border-radius:4px;padding:3% 4% 5%;font:500 clamp(15px,1.56vw,23px)/1.2 var(--mono)}
 .status{display:flex;justify-content:space-between;font-size:.81em;margin-bottom:.6em}
 .status span:first-child{color:#aaa}
@@ -64,7 +64,9 @@ output{color:var(--text)}
 .drumkit-video-player { width: 100%; aspect-ratio: 16 / 9; overflow: hidden; border: 1px solid var(--line); border-radius: 6px; background: #090909; }
 .drumkit-video-player iframe { display: block; width: 100%; height: 100%; border: 0; }
 .drumkit-video > .text-link { display: block; text-align: right; padding-bottom: 0; }
-.drumkit-video { max-width: 860px; margin: 0 auto clamp(24px, 5vw, 64px); }
+/* The diagram in the 1280 × 720 video still starts at (460, 157). */
+.streams { position: relative; overflow: hidden; aspect-ratio: 752 / 376; border-radius: 3px; }
+.streams img { position: absolute; width: calc(100% * 1280 / 752); max-width: none; left: calc(-100% * 460 / 752); top: calc(-100% * 157 / 376); }
 </style>
 </head>
 <body id="top">
@@ -79,6 +81,20 @@ output{color:var(--text)}
 <div class="actions"><a class="button primary" href="downloads/DRUMKIT-1.0.1-Collection.zip" download>All 10 devices (ZIP) <span aria-hidden="true">↘</span></a><a class="text-link" href="manuals/DRUMKIT-1.0.1-Manual-EN.pdf">Manual 1.0.1 (PDF)</a><a href="#package" class="text-link">Versions and manuals ↓</a></div>
 <p class="requirement">DRUMKIT 1.0.1 · Tested on the original OP-1</p>
 </div>
+    <div class="drumkit-video" id="video" aria-label="DRUMKIT video preview">
+      <div class="drumkit-video-player">
+        <iframe src="https://www.youtube-nocookie.com/embed/yyEXEejADgg" title="DRUMKIT – 30-second introduction" width="1280" height="720" loading="eager" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+      </div>
+      <a class="text-link" href="https://youtu.be/yyEXEejADgg" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>
+    </div>
+</section>
+<div class="compat"><span>COMPATIBILITY</span><p>Original OP-1 · Firmware 246 · OPUS Core 2.69 or newer</p><a class="text-link" href="#install">Installation ↓</a></div>
+<section class="device" id="kit">
+<div class="device-copy">
+<p class="eyebrow">THE DRUM PAGE</p><h2>Pick a pad</h2>
+<p>Hold Shift and press a key. An empty pad opens the browser. A loaded pad opens its editor. Press T1 to browse from the editor. Play normally to hear your kit. Up to six voices can sound together across the rack.</p>
+<ul><li>Turn Blue to choose a device and Green to choose an engine. The browser shows five rows at a time. Keep turning to scroll through longer lists.</li><li>Press T1 or push blue or green to load it. Press Drum to cancel.</li><li>Press T1 again to replace an engine. Choose <strong>none</strong> to clear only the pad.</li>
+<li>To remove both the engine and its active FLUKE lane, select the pad with Shift, release Shift, then hold Cut and press the same key.</li></ul>
 <figure class="rack">
 <div class="screen">
 <div class="status"><span>drumkit</span><span>pad 01</span></div>
@@ -90,20 +106,6 @@ output{color:var(--text)}
 </div>
 <figcaption><span>Try the browser</span><output id="result" aria-live="polite"></output></figcaption>
 </figure>
-</section>
-    <div class="drumkit-video" id="video" aria-label="DRUMKIT video preview">
-      <div class="drumkit-video-player">
-        <iframe src="https://www.youtube-nocookie.com/embed/yyEXEejADgg" title="DRUMKIT – 30-second introduction" width="1280" height="720" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-      </div>
-      <a class="text-link" href="https://youtu.be/yyEXEejADgg" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>
-    </div>
-<div class="compat"><span>COMPATIBILITY</span><p>Original OP-1 · Firmware 246 · OPUS Core 2.69 or newer</p><a class="text-link" href="#install">Installation ↓</a></div>
-<section class="device" id="kit">
-<div class="device-copy">
-<p class="eyebrow">THE DRUM PAGE</p><h2>Pick a pad</h2>
-<p>Hold Shift and press a key. An empty pad opens the browser. A loaded pad opens its editor. Press T1 to browse from the editor. Play normally to hear your kit. Up to six voices can sound together across the rack.</p>
-<ul><li>Turn Blue to choose a device and Green to choose an engine. The browser shows five rows at a time. Keep turning to scroll through longer lists.</li><li>Press T1 or push blue or green to load it. Press Drum to cancel.</li><li>Press T1 again to replace an engine. Choose <strong>none</strong> to clear only the pad.</li>
-<li>To remove both the engine and its active FLUKE lane, select the pad with Shift, release Shift, then hold Cut and press the same key.</li></ul>
 </div>
 <dl class="pack">
 <div><dt>HITS</dt><dd>17 synth models and a sampler. Choose Sampler and push blue to browse WAV files in <code>mods/samples/</code>.</dd></div>
@@ -127,12 +129,15 @@ output{color:var(--text)}
 </section>
 <section class="device" id="sync">
 <div class="device-copy">
-<p class="eyebrow">SYNC · FXRACK</p><h2>Route the drums</h2>
+<p class="eyebrow">SYNC · LINK AUDIO</p><h2>Route the drums</h2>
 <p>Use SYNC to follow an Ableton Link session. Enable Link Audio separately and choose a drum sum or <strong>6 Outs</strong> to send FLUKE lanes 1–6 to separate channels. With another sequencer, play up to six distinct pads to assign them in order. Press Shift + Drum to clear the map.</p>
 <p class="requirement">SYNC 2.7.1 also supports 6 Outs when you use HITSFM on its own. If audio drops out, switch to a drum sum.</p>
 <p><a href="sync.html">Explore SYNC and FX RACK ↗</a></p>
 </div>
-<figure><img src="screens/fxrack-tape.png" alt="FX RACK routing Tape 2 through Synth FX" loading="lazy"><figcaption>FX RACK · OPTIONAL</figcaption></figure>
+<figure>
+<div class="streams"><img src="screens/drumkit-six-streams.png" width="1280" height="720" alt="DRUMKIT routes six separate drum outputs through SYNC to Link Audio channels 01 to 06" loading="lazy"></div>
+<figcaption>SYNC · Six individual Link Audio streams</figcaption>
+</figure>
 </section>
 <section class="device" id="package">
 <div class="device-copy" id="install">
